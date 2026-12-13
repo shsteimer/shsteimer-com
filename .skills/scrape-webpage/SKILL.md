@@ -1,6 +1,9 @@
 ---
 name: scrape-webpage
-description: Scrape webpage content, extract metadata, download images, and prepare for import/migration to AEM Edge Delivery Services. Returns analysis JSON with paths, metadata, cleaned HTML, and local images.
+description: "Use this when the page-import pipeline needs to fetch a source webpage and prepare it for import/migration to AEM Edge Delivery Services. Covers scraping content, extracting metadata, downloading images, and returning analysis JSON with paths, metadata, cleaned HTML, and local images. Do not invoke directly — called by page-import as a pipeline step."
+license: Apache-2.0
+metadata:
+  version: "2.0.6"
 ---
 
 # Scrape Webpage
@@ -22,11 +25,14 @@ Use this skill when:
 
 ## Prerequisites
 
+`<SKILL_DIR>` is the absolute path to the directory containing this SKILL.md.
+
 Before using this skill, ensure:
 - ✅ Node.js is available
-- ✅ npm playwright is installed (`npm install playwright`)
-- ✅ Chromium browser is installed (`npx playwright install chromium`)
-- ✅ Sharp image library is installed (`cd .claude/skills/scrape-webpage/scripts && npm install`)
+- ✅ Script dependencies (playwright, sharp) are installed (`npm install --prefix <SKILL_DIR>/scripts`)
+- ✅ A browser is available — the script uses the locally installed Google Chrome when
+  there is one, and otherwise falls back to the Playwright-managed Chromium
+  (`npx --prefix <SKILL_DIR>/scripts playwright install chromium`)
 
 ## Related Skills
 
@@ -40,7 +46,7 @@ Before using this skill, ensure:
 
 **Command:**
 ```bash
-node .claude/skills/scrape-webpage/scripts/analyze-webpage.js "https://example.com/page" --output ./import-work
+node <SKILL_DIR>/scripts/analyze-webpage.js "https://example.com/page" --output ./import-work
 ```
 
 **What the script does:**
@@ -56,7 +62,7 @@ node .claude/skills/scrape-webpage/scripts/analyze-webpage.js "https://example.c
 10. Generates document paths (sanitized, lowercase, no .html extension)
 11. Saves complete analysis with image mapping to metadata.json
 
-**For detailed explanation:** See `resources/web-page-analysis.md`
+**For detailed explanation:** See [references/web-page-analysis.md](references/web-page-analysis.md)
 
 ---
 
@@ -141,12 +147,24 @@ This skill provides:
 
 **Browser not installed:**
 ```bash
-npx playwright install chromium
+npx --prefix <SKILL_DIR>/scripts playwright install chromium
 ```
 
-**Sharp not installed:**
+**Site blocks the scrape:**
+
+Check the `Browser:` line on stderr. `Browser: bundled Chromium`, after a warning that says why
+Chrome could not be launched, means the run used the browser that bot detection rejects: install
+Google Chrome on that machine and run again. The script picks it up with no configuration. Don't
+add stealth plugins or random User-Agents. The script already sends a User-Agent and client hints
+that match the launched browser, and a mismatch is itself a detection signal.
+
+**Certificate errors (`net::ERR_CERT_*`):**
+
+Don't disable certificate validation: scraped content becomes migration source.
+
+**Playwright or Sharp not installed:**
 ```bash
-cd .claude/skills/scrape-webpage/scripts && npm install
+npm install --prefix <SKILL_DIR>/scripts
 ```
 
 **Image download failures:**

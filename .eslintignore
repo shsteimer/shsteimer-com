@@ -4,3 +4,4 @@ plugins/*
 scripts/faintly.js
 test/tmp/*
 drafts/tmp/*
+*.min.js
