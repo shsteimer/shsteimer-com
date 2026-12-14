@@ -28,7 +28,7 @@
   "devDependencies": {
     "@babel/core": "7.29.19",
     "@babel/eslint-parser": "7.29.17",
-    "@playwright/browser-chromium": "^1.58.2",
+    "@playwright/browser-chromium": "^1.66.0",
     "@vitest/coverage-v8": "^4.0.3",
     "@vitest/ui": "^4.0.3",
     "chai": "5.0.0",
@@ -36,7 +36,7 @@
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-plugin-import": "2.32.0",
     "jsdom": "^25.0.1",
-    "playwright": "^1.58.2",
+    "playwright": "^1.66.0",
     "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0",
     "vitest": "^4.0.3"
