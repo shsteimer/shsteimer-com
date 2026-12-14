@@ -11,6 +11,7 @@ export default defineConfig({
       '**/plugins/experimentation/tests/**', // Playwright tests, not Vitest
       '.skills/**', // vendored agent skills (node:test suites)
       '.claude/**',
+      'worker/**', // Cloudflare worker has its own package
     ],
     coverage: {
       provider: 'v8',
