@@ -9,6 +9,8 @@ export default defineConfig({
       '**/node_modules/**',
       '**/dist/**',
       '**/plugins/experimentation/tests/**', // Playwright tests, not Vitest
+      '.skills/**', // vendored agent skills (node:test suites)
+      '.claude/**',
     ],
     coverage: {
       provider: 'v8',

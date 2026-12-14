@@ -15,3 +15,7 @@ drafts/tmp/
 
 # Skill caches
 .skills/**/.cache/
+
+# Ensure these files are tracked
+!CLAUDE.md
+!AGENTS.md
