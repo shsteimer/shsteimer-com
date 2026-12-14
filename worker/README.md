@@ -1,9 +1,12 @@
 # www.shsteimer.com CDN worker
 
 Cloudflare Worker on `www.shsteimer.com/*` that proxies to the AEM Edge Delivery origin
-(`main--shsteimer-com--shsteimer.aem.live`) as a BYO CDN with push invalidation. It also
-redirects non-default ports, hides `/drafts/`, strips query strings from extensionless URLs,
-and serves a `/cache-test.json` edge-cache check.
+(`ORIGIN_HOSTNAME`, currently `main--shsteimer-com--shsteimer.aem.live`) as a BYO CDN with push
+invalidation. It is based on Adobe's [recommended production worker](https://github.com/adobe/aem-cloudflare-prod-worker):
+it redirects non-default ports, hides `/drafts/`, allow-lists query parameters (media: `format`,
+`height`, `optimize`, `width`; JSON: `limit`, `offset`, `sheet`; everything else: none), limits
+`/.rum/` and `/.optel/` to GET/POST/OPTIONS, and drops the CSP header on 304s. Site additions:
+a `/cache-test.json` edge-cache check and logging of error responses.
 
 Built and deployed with the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`);
 configuration lives in `cloudflare.config.ts`. `cf` needs Node.js ^22.23, ^24.22 or ^26.12.
@@ -12,6 +15,7 @@ configuration lives in `cloudflare.config.ts`. `cf` needs Node.js ^22.23, ^24.22
 cd worker
 npm ci
 npm run dev      # cf dev: local server on http://localhost:8787
+npm test         # vitest: request handling with a mocked origin
 npm run build    # cf build: writes .cloudflare/output
 npx cf deploy --prebuilt --dry-run
 ```
@@ -23,14 +27,21 @@ Local requests carry a port, so the worker answers them with its port redirect; 
 
 `.github/workflows/worker.yaml` runs on any change under `worker/`:
 
-- pull requests: `cf build` + `cf deploy --prebuilt --dry-run`
+- pull requests: `npm test`, `cf build` + `cf deploy --prebuilt --dry-run`
 - push to `main`: the same, then `cf deploy --prebuilt` to production
 
 The deploy needs a `CLOUDFLARE_API_TOKEN` repository secret: an account API token limited
 to this account, with **Workers Scripts: Edit** and, for the `shsteimer.com` zone,
 **Workers Routes: Edit**.
 
-## Changing the origin
+## Configuration
 
-Update `ORIGIN_HOST` in `cloudflare.config.ts`, e.g. `--www-shsteimer-com--shsteimer.aem.live`
-for the Source Bus site, and merge to `main`.
+In `cloudflare.config.ts` under `env`:
+
+- `ORIGIN_HOSTNAME` (required): must match `main--{site}--{org}.aem.live`. For the Source Bus
+  cutover, change it to `main--www-shsteimer-com--shsteimer.aem.live` and merge to `main`.
+- `PUSH_INVALIDATION`: set to `disabled` to opt out (not recommended in production).
+- `ORIGIN_AUTHENTICATION`: only if AEM site authentication is enabled; store it as a secret.
+
+Workers Cache is intentionally not enabled: AEM push invalidation purges the zone cache, which
+cannot clear Workers Cache entries, so published changes would be served stale.
