@@ -10,50 +10,50 @@
  * governing permissions and limitations under the License.
  */
 
-'use strict';
-
+/**
+ * Serves /cache-test.json from the Cloudflare edge cache, to check caching behavior.
+ */
 async function handleCacheTest(request, env, ctx) {
-	const cache = caches.default;
-	const cachedResponse = await cache.match(request);
-	if (cachedResponse && cachedResponse.ok) {
-		const json = await cachedResponse.json();
-		const { at } = json;
-		const now = new Date().toISOString();
-		const age = Math.floor((new Date(now).getTime() - new Date(at).getTime()) / 1000);
-		return new Response(JSON.stringify({
-			...json,
-			age: age,
-			cache: 'hit'
-		}), {
-			headers: {
-				'Cache-Control': 'public, max-age=300',
-				'Content-Type': 'application/json'
-			}
-		});
-	}
-	const response = new Response(JSON.stringify({
-		message: 'Cache test',
-		at: new Date().toISOString(),
-		age: 0,
-		cache: 'miss'
-	}), {
-		headers: {
-			'Cache-Control': 'public, max-age=300',
-			'Content-Type': 'application/json'
-		}
-	});
+  const cache = caches.default;
+  const cachedResponse = await cache.match(request);
+  if (cachedResponse && cachedResponse.ok) {
+    const json = await cachedResponse.json();
+    const { at } = json;
+    const now = new Date().toISOString();
+    const age = Math.floor((new Date(now).getTime() - new Date(at).getTime()) / 1000);
+    return new Response(JSON.stringify({
+      ...json,
+      age,
+      cache: 'hit',
+    }), {
+      headers: {
+        'Cache-Control': 'public, max-age=300',
+        'Content-Type': 'application/json',
+      },
+    });
+  }
+  const response = new Response(JSON.stringify({
+    message: 'Cache test',
+    at: new Date().toISOString(),
+    age: 0,
+    cache: 'miss',
+  }), {
+    headers: {
+      'Cache-Control': 'public, max-age=300',
+      'Content-Type': 'application/json',
+    },
+  });
 
-	ctx.waitUntil(cache.put(request, response.clone()));
-	return response;
+  ctx.waitUntil(cache.put(request, response.clone()));
+  return response;
 }
-
 
 const handleRequest = async (request, env, ctx) => {
   const url = new URL(request.url);
 
-	if (url.pathname === '/cache-test.json') {
-		return handleCacheTest(request, env, ctx);
-	}
+  if (url.pathname === '/cache-test.json') {
+    return handleCacheTest(request, env, ctx);
+  }
 
   if (url.port) {
     // Cloudflare opens a couple more ports than 443, so we redirect visitors
@@ -61,11 +61,11 @@ const handleRequest = async (request, env, ctx) => {
     // https://developers.cloudflare.com/fundamentals/reference/network-ports/#network-ports-compatible-with-cloudflares-proxy
     const redirectTo = new URL(request.url);
     redirectTo.port = '';
-    return new Response("Moved permanently to " + redirectTo.href, {
+    return new Response(`Moved permanently to ${redirectTo.href}`, {
       status: 301,
       headers: {
-        location: redirectTo.href
-      }
+        location: redirectTo.href,
+      },
     });
   }
   if (url.pathname.startsWith('/drafts/')) {
@@ -98,6 +98,7 @@ const handleRequest = async (request, env, ctx) => {
   });
 
   if (resp.status > 399) {
+    // eslint-disable-next-line no-console
     console.log({
       url: req.url,
       status: resp.status,
