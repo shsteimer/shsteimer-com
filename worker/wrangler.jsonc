@@ -1,0 +1,22 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "helix-worker",
+	"main": "src/index.js",
+	"account_id": "bf19ac6f539e93e558258eaf076d3fd7",
+	"compatibility_date": "2025-10-08",
+	"observability": {
+		"enabled": false
+	},
+	"route": {
+		"pattern": "www.shsteimer.com/*",
+		"zone_id": "6ef86e33d87f653ea1c2c56c11ea186f"
+	},
+	"vars": {
+		"ORIGIN_BRANCH": "main",
+		"ORIGIN_HOST": "--shsteimer-com--shsteimer.aem.live"
+	}
+}
