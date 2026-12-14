@@ -1,5 +1,5 @@
 // eslint-disable-next-line import/no-cycle
-import { loadCSS, loadScript } from './aem.js';
+import { loadCSS } from './aem.js';
 
 const highlightCode = async () => {
   const codeEls = [...document.querySelectorAll('code')].filter((code) => {
@@ -11,11 +11,11 @@ const highlightCode = async () => {
     return true;
   });
   if (codeEls.length > 0) {
-    const css = loadCSS(`${window.hlx.codeBasePath}/libs/highlight/styles/github-dark.min.css`);
-    const js = loadScript(`${window.hlx.codeBasePath}/libs/highlight/highlight.min.js`);
-    await Promise.all([css, js]);
+    const [{ default: hljs }] = await Promise.all([
+      import(`${window.hlx.codeBasePath}/vendor/highlight/highlight.js`),
+      loadCSS(`${window.hlx.codeBasePath}/vendor/highlight/github-dark.min.css`),
+    ]);
     codeEls.forEach((codeEl) => {
-      // eslint-disable-next-line no-undef
       hljs.highlightElement(codeEl);
     });
   }
