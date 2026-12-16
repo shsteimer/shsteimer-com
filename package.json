@@ -33,7 +33,7 @@
     "@playwright/browser-chromium": "^1.66.0",
     "@vitest/coverage-v8": "^4.0.3",
     "@vitest/ui": "^4.0.3",
-    "chai": "5.3.3",
+    "chai": "6.3.0",
     "esbuild": "0.28.2",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "15.0.0",
