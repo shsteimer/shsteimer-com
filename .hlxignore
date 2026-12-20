@@ -11,3 +11,4 @@ specs/*
 drafts/fixtures/*
 vendor/vendor.mjs
 vendor/highlight/index.js
+worker/

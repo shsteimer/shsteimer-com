@@ -1,5 +1,6 @@
 {
   "extends": ["config:recommended"],
+  "minimumReleaseAge": "3 days",
   "packageRules": [
     {
       "matchDepTypes": ["devDependencies"],
@@ -11,6 +12,18 @@
       "matchPackageNames": ["eslint"],
       "allowedVersions": "^8.0.0",
       "description": "Pin ESLint to v8 until airbnb-base supports v9+"
+    },
+    {
+      "matchFileNames": ["worker/**"],
+      "automerge": false,
+      "labels": ["ignore-psi-check", "worker"],
+      "description": "Worker changes deploy to production on merge: majors wait for review"
+    },
+    {
+      "matchFileNames": ["worker/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "description": "Worker minors/patches automerge once the Worker build + dry-run deploy pass"
     }
   ]
 }
