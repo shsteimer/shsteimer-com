@@ -1,7 +1,7 @@
 import { renderBlock } from '../../scripts/faintly.js';
 import ffetch from '../../scripts/ffetch.js';
 import { toClassName } from '../../scripts/aem.js';
-import { getOrigin } from '../../scripts/utils.js';
+import { getOrigin, byDateDesc } from '../../scripts/utils.js';
 
 async function fetchPosts(q) {
   let limit = -1;
@@ -21,9 +21,11 @@ async function fetchPosts(q) {
       return regex.test(page.title)
       || regex.test(page.description)
       || regex.test(page.category);
-    }).limit(limit).all();
+    }).all();
 
-  return results;
+  // index order is publish order, not date order
+  results.sort(byDateDesc);
+  return limit > 0 ? results.slice(0, limit) : results;
 }
 
 export function formatPostDate({ item }) {

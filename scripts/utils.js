@@ -92,3 +92,35 @@ export function getOrigin() {
 export function hasWrapper(el) {
   return !!el.firstElementChild && window.getComputedStyle(el.firstElementChild).display === 'block';
 }
+
+/**
+ * Returns a query index row's tags as an array. Indexes built from a spreadsheet store them
+ * as a JSON string ('["a","b"]'); Source Bus indexes store a real array.
+ * @param {Object} item a query index row
+ * @returns {string[]} the tags
+ */
+export function indexTags(item) {
+  const { tags } = item;
+  if (Array.isArray(tags)) return tags;
+  if (!tags) return [];
+  try {
+    const parsed = JSON.parse(tags);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Sort comparator for query index rows, newest `date` first. Handles dates stored as
+ * epoch-second strings (spreadsheet indexes) or numbers (Source Bus indexes); rows with
+ * no date sort last. Index order is publish order, so callers must sort.
+ * @param {Object} a a query index row
+ * @param {Object} b a query index row
+ * @returns {number} the comparison result
+ */
+export function byDateDesc(a, b) {
+  const da = Number(a.date) || 0;
+  const db = Number(b.date) || 0;
+  return db - da;
+}

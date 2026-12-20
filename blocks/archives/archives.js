@@ -1,6 +1,7 @@
 import ffetch from '../../scripts/ffetch.js';
 import { renderBlock } from '../../scripts/faintly.js';
 import { toClassName } from '../../scripts/aem.js';
+import { indexTags, byDateDesc } from '../../scripts/utils.js';
 
 const gatherData = async () => {
   const structured = {
@@ -9,19 +10,18 @@ const gatherData = async () => {
     Tags: {},
   };
 
-  const results = ffetch('/query-index.json')
-    .filter((p) => p.template && p.template.toLowerCase() === 'post');
-  // eslint-disable-next-line no-restricted-syntax
-  for await (const res of results) {
-    const {
-      category, tags, date,
-    } = res;
+  const results = (await ffetch('/query-index.json')
+    .filter((p) => p.template && p.template.toLowerCase() === 'post')
+    .all())
+    .sort(byDateDesc);
+  results.forEach((res) => {
+    const { category, date } = res;
 
     const byCat = structured.Categories[category] || [];
     byCat.push(res);
     structured.Categories[category] = byCat;
 
-    JSON.parse(tags).forEach((tag) => {
+    indexTags(res).forEach((tag) => {
       const byTag = structured.Tags[tag] || [];
       byTag.push(res);
       structured.Tags[tag] = byTag;
@@ -33,7 +33,7 @@ const gatherData = async () => {
     const byYear = structured.Date[d.getFullYear()] || [];
     byYear.push(res);
     structured.Date[d.getFullYear()] = byYear;
-  }
+  });
 
   structured.Date.orderedKeys = Object.keys(structured.Date).sort((yearA, yearB) => {
     const aNum = Number(yearA);
