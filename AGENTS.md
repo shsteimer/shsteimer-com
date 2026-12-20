@@ -16,7 +16,7 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 
 ## Remember
 - Content lives in Source Bus on site `shsteimer-com-sb` (api.aem.live), not Google Drive. The `shsteimer-com` site is stale.
-- `npx -y @adobe/aem-cli up --url https://main--shsteimer-com-sb--shsteimer.aem.page`: local code, previewed content. Without `--url` it serves the stale `shsteimer-com` content.
+- `aem up`: local code, previewed content. It needs `AEM_PAGES_URL=https://main--shsteimer-com-sb--shsteimer.aem.page` in `.env` (or `--url` with that URL, e.g. in a worktree without `.env`); otherwise it takes the site from the git remote and serves the stale `shsteimer-com` content.
 - Merging `main` ships code; content publishes separately.
 - A PR without a `{branch}--shsteimer-com-sb--shsteimer.aem.page/{path}` link is rejected.
 - All committed files are served. Use `.hlxignore`.
