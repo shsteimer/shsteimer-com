@@ -15,8 +15,9 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 - `fstab.yaml`, `helix-query.yaml`, `paths.json` are retired. Config lives at tools.aem.live.
 
 ## Remember
-- `npx -y @adobe/aem-cli up`: local code, previewed content.
+- Content lives in Source Bus on site `shsteimer-com-sb` (api.aem.live), not Google Drive. The `shsteimer-com` site is stale.
+- `npx -y @adobe/aem-cli up --url https://main--shsteimer-com-sb--shsteimer.aem.page`: local code, previewed content. Without `--url` it serves the stale `shsteimer-com` content.
 - Merging `main` ships code; content publishes separately.
-- A PR without a `{branch}--shsteimer-com--shsteimer.aem.page/{path}` link is rejected.
+- A PR without a `{branch}--shsteimer-com-sb--shsteimer.aem.page/{path}` link is rejected.
 - All committed files are served. Use `.hlxignore`.
 - Skills: `/plugin marketplace add adobe/skills`, then `aem-edge-delivery-services` (23 skills). For docs, search `site:www.aem.live <terms>`.
