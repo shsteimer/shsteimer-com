@@ -1,7 +1,7 @@
 # www.shsteimer.com CDN worker
 
 Cloudflare Worker on `www.shsteimer.com/*` that proxies to the AEM Edge Delivery origin
-(`ORIGIN_HOSTNAME`, currently `main--shsteimer-com--shsteimer.aem.live`) as a BYO CDN with push
+(`ORIGIN_HOSTNAME`, currently `main--shsteimer-com-sb--shsteimer.aem.live`, the Source Bus site) as a BYO CDN with push
 invalidation. It is based on Adobe's [recommended production worker](https://github.com/adobe/aem-cloudflare-prod-worker):
 it redirects non-default ports, hides `/drafts/`, allow-lists query parameters (media: `format`,
 `height`, `optimize`, `width`; JSON: `limit`, `offset`, `sheet`; everything else: none), limits
@@ -38,8 +38,9 @@ to this account, with **Workers Scripts: Edit** and, for the `shsteimer.com` zon
 
 In `cloudflare.config.ts` under `env`:
 
-- `ORIGIN_HOSTNAME` (required): must match `main--{site}--{org}.aem.live`. For the Source Bus
-  cutover, change it to `main--www-shsteimer-com--shsteimer.aem.live` and merge to `main`.
+- `ORIGIN_HOSTNAME` (required): must match `main--{site}--{org}.aem.live`. The site's `cdn.prod`
+  config (push invalidation) must be on the same site. To roll back to the Google Drive site,
+  set it to `main--shsteimer-com--shsteimer.aem.live` and move `cdn.prod` back.
 - `PUSH_INVALIDATION`: set to `disabled` to opt out (not recommended in production).
 - `ORIGIN_AUTHENTICATION`: only if AEM site authentication is enabled; store it as a secret.
 
