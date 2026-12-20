@@ -22,7 +22,7 @@ export default defineConfig({
     ],
     env: {
       // must match main--{site}--{org}.aem.live; the worker refuses other origins
-      ORIGIN_HOSTNAME: bindings.text('main--shsteimer-com--shsteimer.aem.live'),
+      ORIGIN_HOSTNAME: bindings.text('main--shsteimer-com-sb--shsteimer.aem.live'),
       // Optional, see src/index.js:
       // PUSH_INVALIDATION: bindings.text('disabled'), // not recommended in production
       // ORIGIN_AUTHENTICATION: only if site authentication is enabled; set it as a secret
