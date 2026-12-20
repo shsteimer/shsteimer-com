@@ -8,7 +8,6 @@ export default defineConfig({
     exclude: [
       '**/node_modules/**',
       '**/dist/**',
-      '**/plugins/experimentation/tests/**', // Playwright tests, not Vitest
       '.skills/**', // vendored agent skills (node:test suites)
       '.claude/**',
       'worker/**', // Cloudflare worker has its own package
@@ -20,7 +19,6 @@ export default defineConfig({
         'node_modules/',
         'test/',
         '**/*.config.js',
-        'plugins/experimentation/tests/**',
       ],
     },
   },
