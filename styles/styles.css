@@ -377,3 +377,19 @@ main .section {
   clip-path: inset(50%);
   border: 0;
 }
+
+/* images and captions */
+main figure {
+  margin: var(--space-l) 0;
+}
+
+main figure picture {
+  display: block;
+}
+
+main figcaption {
+  margin-block-start: var(--space-2xs);
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+  line-height: 1.45;
+}

@@ -15,6 +15,7 @@ import {
 } from './aem.js';
 import {
   checkDomain,
+  decorateCaptions,
   rewriteLinkUrl,
 } from './utils.js';
 
@@ -144,6 +145,7 @@ export function decorateMain(main) {
   decorateSections(main);
   buildAutoBlocks(main);
   decorateBlocks(main);
+  decorateCaptions(main);
   decorateIcons(main);
   decorateLinks(main);
 }
