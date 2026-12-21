@@ -51,12 +51,12 @@ main a.footnote-link:any-link {
 }
 
 .footnote-popover {
-  --popover-gutter: var(--gutter);
-
   position: fixed;
   inset: auto;
   box-sizing: border-box;
-  width: min(30em, 100vw - 2 * var(--gutter));
+
+  /* 100% of the viewport without its scrollbar, unlike 100vw */
+  width: min(30em, 100% - 2 * var(--gutter));
   margin: 0;
   padding: var(--space-xs) var(--space-s);
   border: 1px solid var(--color-border);
@@ -69,6 +69,6 @@ main a.footnote-link:any-link {
 
 @media (width < 600px) {
   .footnote-popover {
-    width: calc(100vw - 2 * var(--gutter));
+    width: calc(100% - 2 * var(--gutter));
   }
 }
