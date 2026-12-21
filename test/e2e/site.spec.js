@@ -55,9 +55,7 @@ pages.forEach((path) => {
       const links = nav.getByRole('link');
       await expect(links.first()).toBeVisible();
 
-      // below the desktop breakpoint the links sit behind a menu button
-      const menuButton = nav.locator('button[aria-controls]');
-      if (await menuButton.isVisible()) await menuButton.click();
+      // no menu button: links are visible at every width
 
       const count = await links.count();
       for (let i = 0; i < count; i += 1) {
