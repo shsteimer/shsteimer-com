@@ -1,4 +1,5 @@
 import { renderBlock } from '../../scripts/faintly.js';
+import { label } from '../../scripts/placeholders.js';
 import ffetch from '../../scripts/ffetch.js';
 import { getOrigin, byDateDesc } from '../../scripts/utils.js';
 
@@ -61,6 +62,7 @@ async function renderResults(block, q = '') {
       query: q,
       posts,
       noPosts: posts.length === 0,
+      noResults: await label('no-results', 'No Results Found'),
       formatPostDate,
       isoDate,
     });

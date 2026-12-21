@@ -1,6 +1,6 @@
 <template>
   <ul class="posts-list">
-    <li data-fly-test="noPosts" class="post-item">No Results Found</li>
+    <li data-fly-test="noPosts" class="post-item">${noResults}</li>
     <li class="post-item" data-fly-repeat="posts">
       <h2 class="post-title"><a href="${item.path}">${item.title}</a></h2>
       <p class="post-date"><time datetime="${isoDate}">${formatPostDate}</time></p>
