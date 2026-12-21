@@ -10,7 +10,7 @@ header nav {
   grid-template: 'brand list tools' var(--nav-height) / auto 1fr auto;
   align-items: center;
   column-gap: var(--space-l);
-  max-width: var(--page-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }

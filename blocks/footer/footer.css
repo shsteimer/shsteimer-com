@@ -6,7 +6,7 @@ footer {
 }
 
 footer .footer {
-  max-width: var(--page-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
   padding: var(--space-l) var(--gutter) var(--space-xl);
 }
