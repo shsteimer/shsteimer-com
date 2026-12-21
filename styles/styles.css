@@ -40,8 +40,8 @@ svg {
   --color-border: oklch(88.5% 0.012 80deg);
   --color-text: oklch(25% 0.012 60deg);
   --color-text-muted: oklch(47% 0.014 65deg);
-  --color-accent: oklch(45% 0.085 152deg);
-  --color-accent-strong: oklch(35% 0.075 152deg);
+  --color-accent: oklch(42% 0.115 152deg);
+  --color-accent-strong: oklch(33% 0.1 152deg);
 
   /* type: IBM Plex Sans, with a metric-matched Arial fallback to avoid layout shift */
   --font-sans: 'IBM Plex Sans', plex-sans-fallback, system-ui, sans-serif;
@@ -56,7 +56,7 @@ svg {
   --text-2xl: clamp(2.1875rem, 1.8rem + 1.5vw, 2.75rem);
   --leading-body: 1.6;
   --leading-tight: 1.15;
-  --measure: 68ch;
+  --measure: 41em; /* about 68 characters of Plex; em, not ch, so the font swap can't resize it */
 
   /* spacing */
   --space-3xs: 0.25rem;
