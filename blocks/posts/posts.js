@@ -26,7 +26,7 @@ async function renderResults(block, q, options) {
 
   const render = async () => {
     const posts = await fetchPosts(q, options.limit);
-    const list = renderPostList(posts, { summaries: options.summaries });
+    const list = renderPostList(posts, { summaries: options.summaries, heading: options.heading });
     if (!posts.length) {
       const empty = document.createElement('li');
       empty.textContent = await label('no-results', 'No Results Found');
@@ -51,6 +51,8 @@ export default async function decorate(block) {
   const options = {
     limit: Number.parseInt(block.textContent.trim(), 10) || 5,
     summaries: !block.classList.contains('compact'),
+    // titles sit one level below the section's own heading, when it has one
+    heading: block.closest('.section')?.querySelector('h2') ? 'h3' : 'h2',
   };
   await renderResults(block, '', options);
 
