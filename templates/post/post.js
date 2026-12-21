@@ -13,23 +13,26 @@ export default async function decorateTemplate(doc) {
   doc.body.classList.add('blog');
 
   const main = doc.querySelector('main');
-  const pubDate = getMetadata('publication-date');
-  const dateStamp = Date.parse(pubDate) / 1000;
+  const dateStamp = Date.parse(getMetadata('publication-date')) / 1000;
+  const h1 = main.querySelector('h1');
 
-  const datePlaceholder = doc.createElement('div');
-  await renderElement(datePlaceholder, {
-    template: {
-      name: 'post-date',
-      path: `${window.hlx.codeBasePath}/blocks/posts/posts.html`,
-    },
-    item: {
-      category: getMetadata('category'),
-      date: dateStamp,
-    },
-    formatPostDate,
-    categoryHash,
-  });
-  main.querySelector('h1').after(datePlaceholder.firstElementChild);
+  // authors can omit the date (or the heading); without either there is no date line
+  if (h1 && !Number.isNaN(dateStamp)) {
+    const datePlaceholder = doc.createElement('div');
+    await renderElement(datePlaceholder, {
+      template: {
+        name: 'post-date',
+        path: `${window.hlx.codeBasePath}/blocks/posts/posts.html`,
+      },
+      item: {
+        category: getMetadata('category'),
+        date: dateStamp,
+      },
+      formatPostDate,
+      categoryHash,
+    });
+    h1.after(datePlaceholder.firstElementChild);
+  }
 
   const article = doc.createElement('article');
   article.className = 'section-container';

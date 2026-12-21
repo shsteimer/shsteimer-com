@@ -1,10 +1,10 @@
 .header .nav-container {
-  background-color: var(--clr-grey-700);
-  color: var(--light-color);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border-block-end: 1px solid var(--color-border);
   width: 100%;
   z-index: 2;
   position: fixed;
-  box-shadow: 0 0 .5rem 1px var(--clr-grey-700);
 }
 
 header nav {
@@ -31,7 +31,7 @@ header nav[aria-expanded="true"] {
 }
 
 header nav a:any-link {
-  color: var(--light-color);
+  color: var(--color-text);
   font-size: var(--body-font-size-xs);
 }
 
@@ -57,7 +57,7 @@ header nav .nav-hamburger button {
   border: 0;
   border-radius: 0;
   padding: 0;
-  background-color: var(--clr-grey-700);
+  background-color: var(--color-bg);
   color: inherit;
   overflow: initial;
   text-overflow: initial;

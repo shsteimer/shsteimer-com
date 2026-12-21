@@ -12,7 +12,7 @@ const highlightCode = async () => {
   if (codeEls.length > 0) {
     const [{ default: hljs }] = await Promise.all([
       import(`${window.hlx.codeBasePath}/vendor/highlight/highlight.js`),
-      loadCSS(`${window.hlx.codeBasePath}/vendor/highlight/github-dark.min.css`),
+      loadCSS(`${window.hlx.codeBasePath}/styles/syntax.css`),
     ]);
     codeEls.forEach((codeEl) => {
       hljs.highlightElement(codeEl);

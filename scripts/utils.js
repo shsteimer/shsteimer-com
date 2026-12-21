@@ -124,3 +124,25 @@ export function byDateDesc(a, b) {
   const db = Number(b.date) || 0;
   return db - da;
 }
+
+/**
+ * Captions, in default content: an image alone in its paragraph, followed by a paragraph that
+ * is entirely italic, becomes a figure with that paragraph as its caption.
+ * @param {Element} main the main element
+ */
+export function decorateCaptions(main) {
+  main.querySelectorAll('.default-content-wrapper > p > picture:only-child').forEach((picture) => {
+    const paragraph = picture.parentElement;
+    if (paragraph.textContent.trim()) return;
+    const next = paragraph.nextElementSibling;
+    const em = next?.tagName === 'P' && next.children.length === 1 ? next.firstElementChild : null;
+    if (em?.tagName !== 'EM' || em.textContent.trim() !== next.textContent.trim()) return;
+
+    const figure = document.createElement('figure');
+    const caption = document.createElement('figcaption');
+    caption.append(...em.childNodes);
+    figure.append(picture, caption);
+    paragraph.replaceWith(figure);
+    next.remove();
+  });
+}

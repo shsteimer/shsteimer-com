@@ -21,3 +21,6 @@ drafts/tmp/
 !AGENTS.md
 test-results/
 playwright-report/
+
+# redesign working notes (brief, audit, interview): kept local, never committed
+design/

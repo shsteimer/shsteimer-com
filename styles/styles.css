@@ -29,53 +29,114 @@ svg {
 /* end reset */
 
 :root {
-  /* color definitions */
-  --clr-white: #fff;
-  --clr-black: #000;
-  --clr-red-400: #ce2f00;
-  --clr-red-500: #9b2300;
-  --clr-blue-400: #2a6496;
-  --clr-blue-500: #205181;
-  --clr-grey-400: #f5f5f5;
-  --clr-grey-500: #666;
-  --clr-grey-600: #333;
-  --clr-grey-700: #222;
+  color-scheme: light;
 
-  /* element colors */
-  --link-color: var(--clr-blue-400);
-  --link-hover-color: var(--clr-blue-500);
-  --background-color: var(--clr-white);
-  --light-color: var(--clr-grey-400);
-  --dark-color: var(--clr-grey-600);
-  --text-color: var(--clr-grey-600);
-  --code-bg-color: rgb(0 0 0 / 20%);
-  --code-text-color: var(--clr-black);
+  /*
+   * Design tokens. Rules for using them: the style guide, /drafts/style-guide (see AGENTS.md).
+   * Colors are OKLCH: warm neutrals (hue 60-85) and one accent, forest green (hue 150).
+   */
+  --color-bg: oklch(98.4% 0.007 85deg);
+  --color-surface: oklch(95.6% 0.011 85deg);
+  --color-border: oklch(88.5% 0.012 80deg);
+  --color-text: oklch(25% 0.012 60deg);
+  --color-text-muted: oklch(47% 0.014 65deg);
+  --color-accent: oklch(42% 0.115 152deg);
+  --color-accent-strong: oklch(33% 0.1 152deg);
 
-  /* fonts */
-  --body-font-family: lato, lato-fallback;
-  --heading-font-family: merriweather-sans, merriweather-sans-fallback, serif;
-  --fixed-font-family: 'Roboto Mono', menlo, consolas, 'Liberation Mono', monospace;
+  /* syntax highlighting: restrained hues that sit with the green (styles/syntax.css) */
+  --syntax-keyword: var(--color-accent);
+  --syntax-string: oklch(47% 0.09 70deg);
+  --syntax-type: oklch(44% 0.08 255deg);
+  --syntax-number: oklch(45% 0.09 330deg);
+  --syntax-comment: var(--color-text-muted);
 
-  /* body sizes */
-  --body-font-size-m: 1.25rem; /* 24px */
-  --body-font-size-s: 1.125rem; /* 18px */
-  --body-font-size-xs: 1rem; /* 16px */
+  /* type: IBM Plex Sans, with a metric-matched Arial fallback to avoid layout shift */
+  --font-sans: 'IBM Plex Sans', plex-sans-fallback, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', plex-mono-fallback, ui-monospace, menlo, consolas, monospace;
 
+  /* type scale: 1.25 ratio from an 18px body, 20px from 900px up */
+  --text-xs: 0.8rem;
+  --text-s: 0.9rem;
+  --text-base: 1.125rem;
+  --text-l: 1.4rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.1875rem, 1.8rem + 1.5vw, 2.75rem);
+  --leading-body: 1.6;
+  --leading-tight: 1.15;
+  --measure: 41em; /* about 68 characters of Plex; em, not ch, so the font swap can't resize it */
 
-  /* heading sizes */
-  --heading-font-size-xxl: clamp(2.75rem, 4.4vw, 3.5rem);
-  --heading-font-size-xl: clamp(2.25rem, 3.5vw, 3.125rem);
-  --heading-font-size-l: clamp(1.875rem, 3.1vw, 2.675rem);
-  --heading-font-size-m: clamp(1.5rem, 2.4vw, 2.125rem);
-  --heading-font-size-s: 1.25rem;
-  --heading-font-size-xs: 1rem;
+  /* spacing */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
 
-  /* layout constaints */
+  /* legacy names, mapped onto the tokens until each block is redesigned */
+  --clr-white: var(--color-bg);
+  --clr-black: var(--color-border);
+  --clr-red-400: var(--color-accent);
+  --clr-red-500: var(--color-accent-strong);
+  --clr-blue-400: var(--color-accent);
+  --clr-blue-500: var(--color-accent-strong);
+  --clr-grey-400: var(--color-surface);
+  --clr-grey-500: var(--color-text-muted);
+  --clr-grey-600: var(--color-text);
+  --clr-grey-700: var(--color-text);
+  --link-color: var(--color-accent);
+  --link-hover-color: var(--color-accent-strong);
+  --background-color: var(--color-bg);
+  --light-color: var(--color-surface);
+  --dark-color: var(--color-text-muted);
+  --text-color: var(--color-text);
+  --code-bg-color: var(--color-surface);
+  --code-text-color: var(--color-text);
+  --body-font-family: var(--font-sans);
+  --heading-font-family: var(--font-sans);
+  --fixed-font-family: var(--font-mono);
+  --body-font-size-m: var(--text-base);
+  --body-font-size-s: var(--text-base);
+  --body-font-size-xs: var(--text-s);
+  --heading-font-size-xxl: var(--text-2xl);
+  --heading-font-size-xl: var(--text-xl);
+  --heading-font-size-l: var(--text-l);
+  --heading-font-size-m: var(--text-l);
+  --heading-font-size-s: var(--text-base);
+  --heading-font-size-xs: var(--text-base);
+
+  /* layout constraints */
   --max-content-width: 90rem;
   --inline-section-padding: 1rem;
 
   /* nav height */
   --nav-height: 3rem;
+}
+
+/* dark mode: never automatic, only when the visitor picks it (toggle comes in step 3) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: oklch(20.5% 0.01 60deg);
+  --color-surface: oklch(25% 0.012 60deg);
+  --color-border: oklch(35% 0.012 60deg);
+  --color-text: oklch(91% 0.01 80deg);
+  --color-text-muted: oklch(71% 0.012 70deg);
+  --color-accent: oklch(77% 0.09 152deg);
+  --color-accent-strong: oklch(85% 0.075 152deg);
+  --syntax-string: oklch(82% 0.08 80deg);
+  --syntax-type: oklch(80% 0.07 255deg);
+  --syntax-number: oklch(80% 0.07 330deg);
+}
+
+@media (width >=900px) {
+  :root {
+    --text-base: 1.25rem;
+    --text-l: 1.5625rem;
+    --text-xl: 1.9531rem;
+  }
 }
 
 @media (width >=600px) {
@@ -90,17 +151,70 @@ svg {
   }
 }
 
+/*
+ * IBM Plex Sans (variable) for text and IBM Plex Mono for code: Latin subset, from Fontsource
+ * (SIL Open Font License). Declared here, not in a late stylesheet, with font-display: optional
+ * and the regular face preloaded in head.html: the browser uses Plex only if it is ready for the
+ * first render, otherwise the fallback for the whole page view. A font never swaps in, so text
+ * never moves. Later pages get Plex from the cache.
+ */
 @font-face {
-  font-family: merriweather-sans-fallback;
-  size-adjust: 106.27%;
-  ascent-override: 110%;
-  src: local("Arial");
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: optional;
+  src: url('../fonts/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: lato-fallback;
-  size-adjust: 97.33%;
-  src: local("Arial");
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 100 700;
+  font-display: optional;
+  src: url('../fonts/ibm-plex-sans-latin-wght-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('../fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2');
+}
+
+/*
+ * Arial scaled to IBM Plex Sans. size-adjust was tuned for the lowest layout shift on three
+ * posts at 375/768/1080/1400px (worst 0.008, steady from 101.6 to 101.8%); ascent/descent are
+ * Plex's metrics (1025 / 275 per 1000 units) divided by size-adjust.
+ */
+@font-face {
+  font-family: plex-sans-fallback;
+  src: local('Arial');
+  size-adjust: 101.7%;
+  ascent-override: 100.79%;
+  descent-override: 27.04%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Courier New scaled to IBM Plex Mono: both advance 0.6em per character, so only the
+ * vertical metrics (1025 / 275 per 1000 units) need overriding.
+ */
+@font-face {
+  font-family: plex-mono-fallback;
+  src: local('Courier New');
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
 }
 
 html {
@@ -111,7 +225,7 @@ body {
   font-size: var(--body-font-size-s);
   margin: 0;
   font-family: var(--body-font-family);
-  line-height: 1.6;
+  line-height: var(--leading-body);
   color: var(--text-color);
   background-color: var(--background-color);
   display: none;
@@ -129,7 +243,7 @@ body.appear {
 
 header {
   height: var(--nav-height);
-  background-color: var(--clr-grey-700);
+  background-color: var(--color-bg);
 }
 
 h1,
@@ -139,8 +253,8 @@ h4,
 h5,
 h6 {
   font-family: var(--heading-font-family);
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: 650;
+  line-height: var(--leading-tight);
   margin-top: 0;
   margin-bottom: .6em;
   scroll-margin: calc(var(--nav-height) + 1em);
@@ -188,11 +302,13 @@ pre {
   font-size: var(--body-font-size-xs);
 }
 
-p code {
-  padding: 4px 5px 6px;
-  border-radius: 0.3em;
-  background-color: var(--code-bg-color);
-  color: var(--code-text-color);
+/* inline code */
+:is(p, li, td) code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875em;
 }
 
 /* links */
@@ -202,8 +318,23 @@ a:any-link {
 }
 
 a:hover {
-  text-decoration: underline;
   color: var(--link-hover-color);
+}
+
+/*
+ * Links in running text are underlined, since color alone can't carry them: a thin line in a
+ * softened green that firms up on hover.
+ */
+main :is(p, li, td, blockquote) a:any-link {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklch, currentcolor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+
+main :is(p, li, td, blockquote) a:hover {
+  text-decoration-color: currentcolor;
 }
 
 /* buttons */
@@ -284,4 +415,20 @@ main .section {
   overflow: hidden;
   clip-path: inset(50%);
   border: 0;
+}
+
+/* images and captions */
+main figure {
+  margin: var(--space-l) 0;
+}
+
+main figure picture {
+  display: block;
+}
+
+main figcaption {
+  margin-block-start: var(--space-2xs);
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+  line-height: 1.45;
 }
