@@ -32,7 +32,7 @@ svg {
   color-scheme: light;
 
   /*
-   * Design tokens (style guide draft, step 1 of the redesign: design/brief.md).
+   * Design tokens. Rules for using them: the style guide (docs/decisions.md links to it).
    * Colors are OKLCH: warm neutrals (hue 60-85) and one accent, forest green (hue 150).
    */
   --color-bg: oklch(98.4% 0.007 85deg);
