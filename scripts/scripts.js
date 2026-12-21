@@ -44,18 +44,6 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
   });
 }
 
-/**
- * load fonts.css and set a session storage flag
- */
-async function loadFonts() {
-  await loadCSS(`${window.hlx.codeBasePath}/styles/fonts.css`);
-  try {
-    if (!window.location.hostname.includes('localhost')) sessionStorage.setItem('fonts-loaded', 'true');
-  } catch (e) {
-    // do nothing
-  }
-}
-
 function buildCodeBlocks(container) {
   container.querySelectorAll('pre code').forEach((code) => {
     // ignore if inside a code block
@@ -198,15 +186,6 @@ async function loadEager(doc) {
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
-
-  try {
-    /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
-      loadFonts();
-    }
-  } catch (e) {
-    // do nothing
-  }
 }
 
 /**
@@ -227,7 +206,6 @@ async function loadLazy(doc) {
   lazyPromises.push(loadFooter(doc.querySelector('body > footer')));
 
   lazyPromises.push(loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`));
-  lazyPromises.push(loadFonts());
 
   await Promise.allSettled(lazyPromises);
 }
