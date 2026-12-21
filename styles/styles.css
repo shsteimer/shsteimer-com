@@ -432,9 +432,26 @@ main figcaption {
 
 /* lead text (style guide: Lead text): one short opening paragraph */
 .lead,
-main .section.lead .default-content-wrapper > p:first-child {
+main .section:is(.lead, .intro) .default-content-wrapper > p:first-of-type {
   font-size: var(--text-l);
   line-height: var(--leading-body);
+}
+
+/*
+ * intro section style: a page's opening (the home page's). The first paragraph is lead text;
+ * a list after it is a row of links, the ways into the site.
+ */
+main .section.intro ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .section.intro + .section {
+  margin-block-start: var(--space-xl);
 }
 
 /* tags (style guide: Tags): plain links, comma-separated */
