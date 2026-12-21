@@ -1,4 +1,8 @@
-/* the list itself is styled in styles.css (Post lists); this only animates filtering */
+/* the list itself is styled in styles.css (Post lists); this spaces the block and animates filtering */
+main .posts {
+  margin-block-end: var(--space-l);
+}
+
 main .posts .post-list {
   /* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly */
   view-transition-name: posts-updated;
