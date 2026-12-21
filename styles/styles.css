@@ -63,11 +63,15 @@ svg {
   --text-2xl: clamp(2.1875rem, 1.8rem + 1.5vw, 2.75rem);
   --leading-body: 1.6;
   --leading-tight: 1.15;
-  --measure: 41em; /* about 68 characters of Plex; em, not ch, so the font swap can't resize it */
+  --measure: 45em; /* about 75 characters of Plex; em, not ch, so the font swap can't resize it */
 
-  /* layout (style guide: Layout): a start-aligned frame; text at --measure inside it */
-  --page-max: 76rem;
+  /*
+   * layout (style guide: Layout): a start-aligned frame; text at --measure inside it. The frame
+   * grows to the page max plus its gutters, so content is never wider than --page-max.
+   */
+  --page-max: 80rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  --frame-max: calc(var(--page-max) + 2 * var(--gutter));
 
   /* spacing */
   --space-3xs: 0.25rem;
@@ -149,8 +153,8 @@ svg {
 /*
  * IBM Plex Sans (variable) for text and IBM Plex Mono for code: Latin subset, from Fontsource
  * (SIL Open Font License). Declared here, not in a late stylesheet, with font-display: optional
- * and the regular face preloaded in head.html: the browser uses Plex only if it is ready for the
- * first render, otherwise the fallback for the whole page view. A font never swaps in, so text
+ * and no preload: the browser uses Plex only if it is ready for the first render, otherwise the
+ * fallback for the whole page view. A font never swaps in, so text
  * never moves. Later pages get Plex from the cache.
  */
 @font-face {
@@ -387,7 +391,7 @@ button:disabled:hover {
 
 /*
  * Page layout (style guide: Layout), for every page. One start-aligned column inside the page
- * frame (--page-max, --gutter), no sidebar: text is held to --measure; a block marked wide, or
+ * frame (--frame-max, --gutter), no sidebar: text is held to --measure; a block marked wide, or
  * the images of a section styled wide, run from the text's start edge to the frame's end.
  */
 main {
@@ -395,7 +399,7 @@ main {
 }
 
 main .section {
-  max-width: var(--page-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
   padding: 0 var(--gutter);
 }
