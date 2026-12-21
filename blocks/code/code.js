@@ -8,6 +8,7 @@ export default async function decorate(block) {
   await renderBlock(block);
 
   block.querySelector('.copy-code').addEventListener('click', () => {
-    navigator.clipboard.writeText(block.textContent.trim());
+    // the code only: the block's own text now includes the button label
+    navigator.clipboard.writeText(block.querySelector('pre').textContent);
   });
 }
