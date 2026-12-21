@@ -25,6 +25,7 @@ export default defineConfig({
       ORIGIN_HOSTNAME: bindings.text('main--shsteimer-com-sb--shsteimer.aem.live'),
       // Optional, see src/index.js:
       // PUSH_INVALIDATION: bindings.text('disabled'), // not recommended in production
+      // SHARE_CARDS: bindings.text('disabled'), // pages keep the default og:image (see README)
       // ORIGIN_AUTHENTICATION: only if site authentication is enabled; set it as a secret
     },
   },

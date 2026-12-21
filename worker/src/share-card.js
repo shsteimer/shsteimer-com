@@ -26,12 +26,14 @@ export const BYLINE = 'Sean Steimer';
  * @returns {string} a short, stable hash of it (FNV-1a, hex)
  */
 export function hash(value) {
+  /* eslint-disable no-bitwise -- FNV-1a is defined in 32-bit integer arithmetic */
   let h = 0x811c9dc5;
   for (let i = 0; i < value.length; i += 1) {
     h ^= value.charCodeAt(i);
     h = Math.imul(h, 0x01000193);
   }
   return (h >>> 0).toString(16).padStart(8, '0');
+  /* eslint-enable no-bitwise */
 }
 
 /**
@@ -125,7 +127,12 @@ export async function renderCard(title, host, { satori, Resvg, fonts }) {
 }
 
 const ENTITIES = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
 };
 
 /**

@@ -8,6 +8,7 @@
  */
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
 import resvgWasm from '@resvg/resvg-wasm/index_bg.wasm';
+// eslint-disable-next-line import/extensions -- a package export, not a file
 import satori, { init as initSatori } from 'satori/standalone';
 import layoutWasm from 'satori/layout.wasm';
 import plex400 from './fonts/plex-sans-400.bin';
@@ -24,10 +25,16 @@ export default function loadRenderer() {
     Resvg,
     fonts: [
       {
-        name: 'IBM Plex Sans', data: plex400, weight: 400, style: 'normal',
+        name: 'IBM Plex Sans',
+        data: plex400,
+        weight: 400,
+        style: 'normal',
       },
       {
-        name: 'IBM Plex Sans', data: plex600, weight: 600, style: 'normal',
+        name: 'IBM Plex Sans',
+        data: plex600,
+        weight: 600,
+        style: 'normal',
       },
     ],
   }));

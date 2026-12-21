@@ -93,3 +93,16 @@ describe('handleShareCard', () => {
     expect(post.status).toBe(405);
   });
 });
+
+describe('worker routes', () => {
+  it('leaves /og/ alone and pages untouched when SHARE_CARDS is disabled', async () => {
+    const { default: worker } = await import('../src/index.js');
+    const originFetch = vi.fn().mockResolvedValue(new Response('origin'));
+    vi.stubGlobal('fetch', originFetch);
+    const env = { ORIGIN_HOSTNAME: 'main--shsteimer-com-sb--shsteimer.aem.live', SHARE_CARDS: 'disabled' };
+    const resp = await worker.fetch(new Request('https://www.shsteimer.com/og/index.png'), env, { waitUntil: () => {} });
+    expect(await resp.text()).toBe('origin');
+    expect(originFetch.mock.calls[0][0].url).toBe(`https://${env.ORIGIN_HOSTNAME}/og/index.png`);
+    vi.unstubAllGlobals();
+  });
+});
