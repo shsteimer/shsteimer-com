@@ -29,53 +29,113 @@ svg {
 /* end reset */
 
 :root {
-  /* color definitions */
-  --clr-white: #fff;
-  --clr-black: #000;
-  --clr-red-400: #ce2f00;
-  --clr-red-500: #9b2300;
-  --clr-blue-400: #2a6496;
-  --clr-blue-500: #205181;
-  --clr-grey-400: #f5f5f5;
-  --clr-grey-500: #666;
-  --clr-grey-600: #333;
-  --clr-grey-700: #222;
+  color-scheme: light;
 
-  /* element colors */
-  --link-color: var(--clr-blue-400);
-  --link-hover-color: var(--clr-blue-500);
-  --background-color: var(--clr-white);
-  --light-color: var(--clr-grey-400);
-  --dark-color: var(--clr-grey-600);
-  --text-color: var(--clr-grey-600);
-  --code-bg-color: rgb(0 0 0 / 20%);
-  --code-text-color: var(--clr-black);
+  /*
+   * Design tokens (style guide draft, step 1 of the redesign: design/brief.md).
+   * Colors are OKLCH: warm neutrals (hue 60-85) and one accent, forest green (hue 150).
+   */
+  --color-bg: oklch(98.4% 0.007 85);
+  --color-surface: oklch(95.6% 0.011 85);
+  --color-border: oklch(88.5% 0.012 80);
+  --color-text: oklch(25% 0.012 60);
+  --color-text-muted: oklch(47% 0.014 65);
+  --color-accent: oklch(45% 0.085 152);
+  --color-accent-strong: oklch(35% 0.075 152);
 
-  /* fonts */
-  --body-font-family: lato, lato-fallback;
-  --heading-font-family: merriweather-sans, merriweather-sans-fallback, serif;
-  --fixed-font-family: 'Roboto Mono', menlo, consolas, 'Liberation Mono', monospace;
+  /* type: candidates are switched with ?font= for review; one survives */
+  --font-sans: var(--font-candidate, 'Hanken Grotesk'), hanken-fallback, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, menlo, consolas, monospace;
 
-  /* body sizes */
-  --body-font-size-m: 1.25rem; /* 24px */
-  --body-font-size-s: 1.125rem; /* 18px */
-  --body-font-size-xs: 1rem; /* 16px */
+  /* type scale: 1.25 ratio from an 18px body, 20px from 900px up */
+  --text-xs: 0.8rem;
+  --text-s: 0.9rem;
+  --text-base: 1.125rem;
+  --text-l: 1.4rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.1875rem, 1.8rem + 1.5vw, 2.75rem);
+  --leading-body: 1.6;
+  --leading-tight: 1.15;
+  --measure: 68ch;
 
+  /* spacing */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
 
-  /* heading sizes */
-  --heading-font-size-xxl: clamp(2.75rem, 4.4vw, 3.5rem);
-  --heading-font-size-xl: clamp(2.25rem, 3.5vw, 3.125rem);
-  --heading-font-size-l: clamp(1.875rem, 3.1vw, 2.675rem);
-  --heading-font-size-m: clamp(1.5rem, 2.4vw, 2.125rem);
-  --heading-font-size-s: 1.25rem;
-  --heading-font-size-xs: 1rem;
+  /* legacy names, mapped onto the tokens until each block is redesigned */
+  --clr-white: var(--color-bg);
+  --clr-black: var(--color-border);
+  --clr-red-400: var(--color-accent);
+  --clr-red-500: var(--color-accent-strong);
+  --clr-blue-400: var(--color-accent);
+  --clr-blue-500: var(--color-accent-strong);
+  --clr-grey-400: var(--color-surface);
+  --clr-grey-500: var(--color-text-muted);
+  --clr-grey-600: var(--color-text);
+  --clr-grey-700: var(--color-text);
+  --link-color: var(--color-accent);
+  --link-hover-color: var(--color-accent-strong);
+  --background-color: var(--color-bg);
+  --light-color: var(--color-surface);
+  --dark-color: var(--color-text-muted);
+  --text-color: var(--color-text);
+  --code-bg-color: var(--color-surface);
+  --code-text-color: var(--color-text);
+  --body-font-family: var(--font-sans);
+  --heading-font-family: var(--font-sans);
+  --fixed-font-family: var(--font-mono);
+  --body-font-size-m: var(--text-base);
+  --body-font-size-s: var(--text-base);
+  --body-font-size-xs: var(--text-s);
+  --heading-font-size-xxl: var(--text-2xl);
+  --heading-font-size-xl: var(--text-xl);
+  --heading-font-size-l: var(--text-l);
+  --heading-font-size-m: var(--text-l);
+  --heading-font-size-s: var(--text-base);
+  --heading-font-size-xs: var(--text-base);
 
-  /* layout constaints */
+  /* layout constraints */
   --max-content-width: 90rem;
   --inline-section-padding: 1rem;
 
   /* nav height */
   --nav-height: 3rem;
+}
+
+/* dark mode: never automatic, only when the visitor picks it (toggle comes in step 3) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: oklch(20.5% 0.01 60);
+  --color-surface: oklch(25% 0.012 60);
+  --color-border: oklch(35% 0.012 60);
+  --color-text: oklch(91% 0.01 80);
+  --color-text-muted: oklch(71% 0.012 70);
+  --color-accent: oklch(77% 0.09 152);
+  --color-accent-strong: oklch(85% 0.075 152);
+}
+
+/* typeface candidates, for review only: ?font=hanken (default), plex or source */
+:root[data-font='plex'] {
+  --font-candidate: 'IBM Plex Sans';
+}
+
+:root[data-font='source'] {
+  --font-candidate: 'Source Sans 3';
+}
+
+@media (width >=900px) {
+  :root {
+    --text-base: 1.25rem;
+    --text-l: 1.5625rem;
+    --text-xl: 1.9531rem;
+  }
 }
 
 @media (width >=600px) {
@@ -91,16 +151,8 @@ svg {
 }
 
 @font-face {
-  font-family: merriweather-sans-fallback;
-  size-adjust: 106.27%;
-  ascent-override: 110%;
-  src: local("Arial");
-}
-
-@font-face {
-  font-family: lato-fallback;
-  size-adjust: 97.33%;
-  src: local("Arial");
+  font-family: hanken-fallback;
+  src: local('Arial');
 }
 
 html {
@@ -111,7 +163,7 @@ body {
   font-size: var(--body-font-size-s);
   margin: 0;
   font-family: var(--body-font-family);
-  line-height: 1.6;
+  line-height: var(--leading-body);
   color: var(--text-color);
   background-color: var(--background-color);
   display: none;
@@ -129,7 +181,7 @@ body.appear {
 
 header {
   height: var(--nav-height);
-  background-color: var(--clr-grey-700);
+  background-color: var(--color-bg);
 }
 
 h1,
@@ -139,8 +191,8 @@ h4,
 h5,
 h6 {
   font-family: var(--heading-font-family);
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: 650;
+  line-height: var(--leading-tight);
   margin-top: 0;
   margin-bottom: .6em;
   scroll-margin: calc(var(--nav-height) + 1em);

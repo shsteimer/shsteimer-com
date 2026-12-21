@@ -1,6 +1,11 @@
 .blog.post main h1 {
   margin-bottom: 0;
-  color: var(--clr-red-400);
+  color: var(--color-text);
+}
+
+/* reading measure for post text (style-guide draft) */
+.blog.post main article .section > div {
+  max-width: var(--measure);
 }
 
 .blog.post main .post-date {

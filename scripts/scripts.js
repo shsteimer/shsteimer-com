@@ -184,6 +184,13 @@ async function decorateTemplate(doc) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
 
+  // TEMPORARY, style-guide review only (removed before merge): ?font=plex|source, ?theme=dark
+  const reviewParams = new URLSearchParams(window.location.search);
+  ['font', 'theme'].forEach((name) => {
+    const value = reviewParams.get(name);
+    if (value) document.documentElement.dataset[name] = value;
+  });
+
   decorateTemplateAndTheme();
   await decorateTemplate(doc);
   const main = doc.querySelector('main');
