@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-/* eslint-disable no-restricted-syntax,  no-await-in-loop */
+/* eslint-disable no-await-in-loop */
 
 async function* request(url, context) {
   const { chunkSize, sheetName, fetch } = context;
@@ -168,6 +168,9 @@ export default function ffetch(url) {
   const parseHtml = (html) => new window.DOMParser().parseFromString(html, 'text/html');
 
   try {
+    // Network Information API is Limited availability; feature-detected, falls back to the
+    // default chunk size
+    // eslint-disable-next-line baseline-js/use-baseline
     if ('connection' in window.navigator && window.navigator.connection.saveData === true) {
       // request smaller chunks in save data mode
       chunkSize = 64;

@@ -9,11 +9,6 @@
       "ignoreTests": false
     },
     {
-      "matchPackageNames": ["eslint"],
-      "allowedVersions": "^8.0.0",
-      "description": "Pin ESLint to v8 until airbnb-base supports v9+"
-    },
-    {
       "matchFileNames": ["worker/**"],
       "automerge": false,
       "labels": ["ignore-psi-check", "worker"],
