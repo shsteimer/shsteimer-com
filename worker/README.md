@@ -6,7 +6,19 @@ invalidation. It is based on Adobe's [recommended production worker](https://git
 it redirects non-default ports, hides `/drafts/`, allow-lists query parameters (media: `format`,
 `height`, `optimize`, `width`; JSON: `limit`, `offset`, `sheet`; everything else: none), limits
 `/.rum/` and `/.optel/` to GET/POST/OPTIONS, and drops the CSP header on 304s. Site additions:
-a `/cache-test.json` edge-cache check and logging of error responses.
+a `/cache-test.json` edge-cache check, logging of error responses, and the feeds.
+
+## Feeds
+
+`/feed.xml` (RSS 2.0) and `/feed.json` (JSON Feed 1.1) are built on each request from
+`/query-index.json` (`src/feeds.js`): dated posts (`template: post`), newest first, each with its
+description as the summary and its tags. The feed's title and description come from the home
+page's index row (`/`, else `/blog/`).
+
+What's cached is the input, not the feed: the index is fetched through the zone with
+`cacheEverything`, like any page, and AEM's push invalidation purges it on publish, so a new
+post appears on the next feed request. No TTL, no Workers Cache. Responses carry a weak ETag
+from the index's newest `lastModified` and row count, so feed readers get 304s.
 
 Built and deployed with the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`);
 configuration lives in `cloudflare.config.ts`. `cf` needs Node.js ^22.23, ^24.22 or ^26.12.
