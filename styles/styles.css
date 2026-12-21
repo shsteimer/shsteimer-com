@@ -45,7 +45,7 @@ svg {
 
   /* type: IBM Plex Sans, with a metric-matched Arial fallback to avoid layout shift */
   --font-sans: 'IBM Plex Sans', plex-sans-fallback, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, menlo, consolas, monospace;
+  --font-mono: 'IBM Plex Mono', plex-mono-fallback, ui-monospace, menlo, consolas, monospace;
 
   /* type scale: 1.25 ratio from an 18px body, 20px from 900px up */
   --text-xs: 0.8rem;
@@ -151,6 +151,19 @@ svg {
   size-adjust: 100.77%;
   ascent-override: 101.72%;
   descent-override: 27.29%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Courier New scaled to IBM Plex Mono: both advance 0.6em per character, so only the
+ * vertical metrics (1025 / 275 per 1000 units) need overriding.
+ */
+@font-face {
+  font-family: plex-mono-fallback;
+  src: local('Courier New');
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
   line-gap-override: 0%;
 }
 
