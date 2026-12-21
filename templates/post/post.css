@@ -1,36 +1,45 @@
-.blog.post main h1 {
-  margin-bottom: 0;
-  color: var(--color-text);
+/*
+ * Post layout (style guide: Layout). One start-aligned column inside the page frame, no sidebar:
+ * text is held to --measure; anything marked wide runs from the text's start edge to the
+ * frame's end edge.
+ */
+.post main article .section {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 0 var(--gutter);
 }
 
-/* reading measure for post text (style-guide draft) */
-.blog.post main article .section > div {
+.post main article .section > div {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.post main article .section > div:has(> .wide),
+.post main article .section.wide > .default-content-wrapper {
+  max-width: none;
+}
+
+.post main article .section.wide > .default-content-wrapper > :not(figure, p:has(> picture)),
+.post main article figcaption {
   max-width: var(--measure);
 }
 
-.blog.post main .post-date {
-  font-size: var(--body-font-size-xs);
-  color: var(--clr-grey-500);
-  margin-bottom: 1.5em;
+.post main article {
+  padding-block: var(--space-xl) var(--space-2xl);
 }
 
-@media (width >=900px) {
-  .blog.post main aside .section,
-  .blog.post main article .section {
-    padding: 0;
-  }
-  
-  .blog.post main article {
-    padding-block: 2rem;
-    padding-inline: var(--inline-section-padding) 0;
-  }
-  
-  .blog.post main aside {
-    padding-block: 2rem;
-    padding-inline: 0 var(--inline-section-padding);
-  }
+/* post header: built from type only (style guide: Post header) */
+.post main h1 {
+  margin-block: 0 var(--space-xs);
+  color: var(--color-text);
 }
 
-.blog.post main article .section:not(:last-child) {
-  margin-block-end: 2rem;
+.post main .post-details {
+  margin-block: 0 var(--space-l);
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+}
+
+.post main .post-details-separator {
+  white-space: pre;
 }

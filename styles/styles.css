@@ -65,6 +65,10 @@ svg {
   --leading-tight: 1.15;
   --measure: 41em; /* about 68 characters of Plex; em, not ch, so the font swap can't resize it */
 
+  /* layout (style guide: Layout): a start-aligned frame; text at --measure inside it */
+  --page-max: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
   /* spacing */
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;

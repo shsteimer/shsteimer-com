@@ -1,22 +1,74 @@
+/* notes list at the end of the post (style guide: Footnotes) */
 main .footnotes {
-  font-size: var(--body-font-size-xs);
+  margin-block-start: var(--space-xl);
+  padding-block-start: var(--space-s);
+  border-block-start: 1px solid var(--color-border);
+  font-size: var(--text-s);
 }
 
-main a.footnote-link:any-link {
-  font-size: var(--body-font-size-xs);
-  vertical-align: super;
-  text-decoration: none;
+main .footnotes ol {
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+
+main .footnotes li + li {
+  margin-block-start: var(--space-2xs);
+}
+
+main .footnotes p:last-of-type {
+  margin: 0;
 }
 
 main .footnotes a.footnote-back-link:any-link {
+  margin-inline-start: 0.5ch;
   text-decoration: none;
 }
 
 main .footnotes .footnote-back-link::after {
   content: '↩';
-  margin-inline-start: 1ch;
 }
 
-main .footnotes p:last-of-type {
+/* marker: a small superscript numeral in the accent, no brackets */
+main .icon-footnote {
+  display: inline;
+  width: auto;
+  height: auto;
+}
+
+main a.footnote-link:any-link {
+  padding: 0.25em 0.2em;
+  font-size: 0.75em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: super;
+  text-decoration: none;
+}
+
+/* the note, opened in place under its marker; its paragraphs have no margins */
+.footnote-popover > :is(p) {
   margin: 0;
+}
+
+.footnote-popover {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+
+  /* 100% of the viewport without its scrollbar, unlike 100vw */
+  width: min(30em, 100% - 2 * var(--gutter));
+  margin: 0;
+  padding: var(--space-xs) var(--space-s);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-s);
+  line-height: 1.5;
+}
+
+@media (width < 600px) {
+  .footnote-popover {
+    width: calc(100% - 2 * var(--gutter));
+  }
 }
