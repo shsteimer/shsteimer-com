@@ -35,13 +35,13 @@ svg {
    * Design tokens (style guide draft, step 1 of the redesign: design/brief.md).
    * Colors are OKLCH: warm neutrals (hue 60-85) and one accent, forest green (hue 150).
    */
-  --color-bg: oklch(98.4% 0.007 85);
-  --color-surface: oklch(95.6% 0.011 85);
-  --color-border: oklch(88.5% 0.012 80);
-  --color-text: oklch(25% 0.012 60);
-  --color-text-muted: oklch(47% 0.014 65);
-  --color-accent: oklch(45% 0.085 152);
-  --color-accent-strong: oklch(35% 0.075 152);
+  --color-bg: oklch(98.4% 0.007 85deg);
+  --color-surface: oklch(95.6% 0.011 85deg);
+  --color-border: oklch(88.5% 0.012 80deg);
+  --color-text: oklch(25% 0.012 60deg);
+  --color-text-muted: oklch(47% 0.014 65deg);
+  --color-accent: oklch(45% 0.085 152deg);
+  --color-accent-strong: oklch(35% 0.075 152deg);
 
   /* type: candidates are switched with ?font= for review; one survives */
   --font-sans: var(--font-candidate, 'Hanken Grotesk'), hanken-fallback, system-ui, sans-serif;
@@ -112,13 +112,13 @@ svg {
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: oklch(20.5% 0.01 60);
-  --color-surface: oklch(25% 0.012 60);
-  --color-border: oklch(35% 0.012 60);
-  --color-text: oklch(91% 0.01 80);
-  --color-text-muted: oklch(71% 0.012 70);
-  --color-accent: oklch(77% 0.09 152);
-  --color-accent-strong: oklch(85% 0.075 152);
+  --color-bg: oklch(20.5% 0.01 60deg);
+  --color-surface: oklch(25% 0.012 60deg);
+  --color-border: oklch(35% 0.012 60deg);
+  --color-text: oklch(91% 0.01 80deg);
+  --color-text-muted: oklch(71% 0.012 70deg);
+  --color-accent: oklch(77% 0.09 152deg);
+  --color-accent-strong: oklch(85% 0.075 152deg);
 }
 
 /* typeface candidates, for review only: ?font=hanken (default), plex or source */
