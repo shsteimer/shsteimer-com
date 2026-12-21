@@ -43,6 +43,13 @@ svg {
   --color-accent: oklch(42% 0.115 152deg);
   --color-accent-strong: oklch(33% 0.1 152deg);
 
+  /* syntax highlighting: restrained hues that sit with the green (styles/syntax.css) */
+  --syntax-keyword: var(--color-accent);
+  --syntax-string: oklch(47% 0.09 70deg);
+  --syntax-type: oklch(44% 0.08 255deg);
+  --syntax-number: oklch(45% 0.09 330deg);
+  --syntax-comment: var(--color-text-muted);
+
   /* type: IBM Plex Sans, with a metric-matched Arial fallback to avoid layout shift */
   --font-sans: 'IBM Plex Sans', plex-sans-fallback, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', plex-mono-fallback, ui-monospace, menlo, consolas, monospace;
@@ -119,6 +126,9 @@ svg {
   --color-text-muted: oklch(71% 0.012 70deg);
   --color-accent: oklch(77% 0.09 152deg);
   --color-accent-strong: oklch(85% 0.075 152deg);
+  --syntax-string: oklch(82% 0.08 80deg);
+  --syntax-type: oklch(80% 0.07 255deg);
+  --syntax-number: oklch(80% 0.07 330deg);
 }
 
 @media (width >=900px) {
@@ -253,11 +263,13 @@ pre {
   font-size: var(--body-font-size-xs);
 }
 
-p code {
-  padding: 4px 5px 6px;
-  border-radius: 0.3em;
-  background-color: var(--code-bg-color);
-  color: var(--code-text-color);
+/* inline code */
+:is(p, li, td) code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875em;
 }
 
 /* links */

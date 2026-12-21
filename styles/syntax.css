@@ -1,0 +1,61 @@
+/*
+ * Syntax highlighting for highlight.js, loaded by delayed.js.
+ * Colors are tokens in styles.css (--syntax-*), so dark mode switches with the page.
+ * Only code blocks are colored; inline code in prose stays plain.
+ */
+
+/* highlight.js's own class names, e.g. .hljs-built_in, aren't kebab-case */
+/* stylelint-disable selector-class-pattern */
+pre code.hljs {
+  color: var(--color-text);
+}
+
+pre code .hljs-keyword,
+pre code .hljs-selector-tag,
+pre code .hljs-built_in,
+pre code .hljs-literal {
+  color: var(--syntax-keyword);
+  font-weight: 500;
+}
+
+pre code .hljs-string,
+pre code .hljs-regexp,
+pre code .hljs-attr,
+pre code .hljs-attribute,
+pre code .hljs-template-variable,
+pre code .hljs-addition {
+  color: var(--syntax-string);
+}
+
+pre code .hljs-type,
+pre code .hljs-title,
+pre code .hljs-section,
+pre code .hljs-name,
+pre code .hljs-tag,
+pre code .hljs-selector-class,
+pre code .hljs-selector-id {
+  color: var(--syntax-type);
+}
+
+pre code .hljs-number,
+pre code .hljs-symbol,
+pre code .hljs-variable,
+pre code .hljs-deletion {
+  color: var(--syntax-number);
+}
+
+pre code .hljs-comment,
+pre code .hljs-quote,
+pre code .hljs-doctag,
+pre code .hljs-meta {
+  color: var(--syntax-comment);
+  font-style: italic;
+}
+
+pre code .hljs-emphasis {
+  font-style: italic;
+}
+
+pre code .hljs-strong {
+  font-weight: 600;
+}

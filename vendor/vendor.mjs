@@ -37,9 +37,7 @@ const DEPS = [
     // registers only the languages the site uses; see vendor/highlight/index.js
     pkg: './vendor/highlight/index.js',
     out: 'highlight/highlight.js',
-    assets: [
-      { from: 'highlight.js/styles/github-dark.min.css', to: 'highlight/github-dark.min.css' },
-    ],
+    // colors come from styles/syntax.css, not a vendored highlight.js theme
   },
 ];
 // =============================================================================
