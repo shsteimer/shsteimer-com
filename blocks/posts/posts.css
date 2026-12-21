@@ -1,45 +1,7 @@
-/* post list (style guide: Post lists): rows, not cards, separated by space */
-main .posts .posts-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-l);
-  margin: var(--space-m) 0 0;
-  padding: 0;
-  list-style: none;
-
+/* the list itself is styled in styles.css (Post lists); this only animates filtering */
+main .posts .post-list {
   /* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly */
   view-transition-name: posts-updated;
-}
-
-main .posts .post-item > * {
-  margin: 0;
-}
-
-main .posts .post-title {
-  font-size: var(--text-base);
-  font-weight: 500;
-  line-height: var(--leading-tight);
-}
-
-main .posts .post-title a:any-link {
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-main .posts .post-title a:hover {
-  color: var(--color-accent);
-}
-
-main .posts .post-date {
-  margin-block-start: var(--space-3xs);
-  color: var(--color-text-muted);
-  font-size: var(--text-s);
-  font-variant-numeric: tabular-nums;
-}
-
-main .posts .post-description {
-  margin-block-start: var(--space-2xs);
-  font-size: var(--text-s);
 }
 
 /* filtering the list crossfades it; nothing moves with reduced motion */

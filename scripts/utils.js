@@ -146,3 +146,79 @@ export function decorateCaptions(main) {
     next.remove();
   });
 }
+
+/**
+ * Pages built for the redesign are previewed under /drafts/redesign/ until launch. A link the
+ * code builds to a site page keeps a visitor inside that draft tree, so the drafts can be
+ * clicked through; everywhere else it's the path itself.
+ * @param {string} path a site path, such as /tags
+ * @param {string} [current] the current page's path
+ * @returns {string} the path to link to
+ */
+export function sitePath(path, current = window.location.pathname) {
+  const DRAFTS = '/drafts/redesign';
+  return current.startsWith(`${DRAFTS}/`) ? `${DRAFTS}${path}` : path;
+}
+
+/**
+ * @param {string} tag a tag, as authored
+ * @returns {string} the link to its tag page
+ */
+export function tagHref(tag) {
+  return sitePath(`/tags#${encodeURIComponent(tag)}`);
+}
+
+/**
+ * @param {Date} date a date
+ * @returns {string} the date written out, as everywhere on the site (June 12, 2020)
+ */
+export function formatDate(date) {
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
+/**
+ * @param {Object} row a query index row
+ * @returns {Date|null} the post's date (stored as epoch seconds), or null without one
+ */
+export function rowDate(row) {
+  const seconds = Number(row.date);
+  return seconds > 0 ? new Date(seconds * 1000) : null;
+}
+
+/**
+ * @param {Object[]} rows query index rows
+ * @returns {Object[]} the posts among them, newest first
+ */
+export function postsOf(rows) {
+  return rows
+    .filter((row) => row.template?.toLowerCase() === 'post' && rowDate(row))
+    .sort(byDateDesc);
+}
+
+/**
+ * Posts related to one post: those sharing the most tags with it, newest first among ties.
+ * Posts sharing no tag are never related.
+ * @param {Object[]} rows query index rows
+ * @param {string} path the post's path
+ * @param {string[]} tags the post's tags
+ * @param {number} [max] how many to return
+ * @returns {Object[]} the related posts
+ */
+export function relatedPosts(rows, path, tags, max = 3) {
+  const own = new Set(tags.map((tag) => tag.toLowerCase()));
+  return postsOf(rows)
+    .filter((row) => row.path !== path)
+    .map((row) => ({
+      row,
+      shared: indexTags(row).filter((tag) => own.has(tag.toLowerCase())).length,
+    }))
+    .filter(({ shared }) => shared > 0)
+    .sort((a, b) => b.shared - a.shared || byDateDesc(a.row, b.row))
+    .slice(0, max)
+    .map(({ row }) => row);
+}
