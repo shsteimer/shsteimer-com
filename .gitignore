@@ -19,3 +19,5 @@ drafts/tmp/
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+test-results/
+playwright-report/

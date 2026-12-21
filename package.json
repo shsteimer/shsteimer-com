@@ -10,6 +10,7 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "lint:js": "eslint .",
     "lint:js:fix": "npm run lint:js -- --fix",
     "lint:css": "stylelint \"templates/**/*.css\" \"blocks/**/*.css\" \"styles/*.css\"",
@@ -30,6 +31,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@playwright/browser-chromium": "^1.66.0",
+    "@playwright/test": "1.66.0",
     "@stylistic/eslint-plugin": "6.1.0",
     "@vitest/coverage-v8": "^4.0.3",
     "@vitest/ui": "^4.0.3",
@@ -40,7 +42,6 @@
     "eslint-plugin-import-x": "4.20.4",
     "globals": "17.15.0",
     "jsdom": "^31.0.0",
-    "playwright": "^1.66.0",
     "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0",
     "stylelint-plugin-use-baseline": "1.5.0",

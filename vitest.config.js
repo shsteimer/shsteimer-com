@@ -10,6 +10,7 @@ export default defineConfig({
       '.skills/**', // vendored agent skills (node:test suites)
       '.claude/**',
       'worker/**', // Cloudflare worker has its own package
+      'test/e2e/**', // Playwright behavior tests: npm run test:e2e
     ],
     coverage: {
       provider: 'v8',

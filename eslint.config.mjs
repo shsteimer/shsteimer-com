@@ -24,7 +24,7 @@ const nodeCode = [
   'worker/test/**/*.js',
 ];
 
-const testCode = ['test/**/*.js', 'worker/test/**/*.js', '**/*.test.js', '**/*.spec.js'];
+const testCode = ['test/**/*.{js,mjs}', 'worker/test/**/*.js', '**/*.test.js', '**/*.spec.js'];
 
 export default [
   {
@@ -489,6 +489,16 @@ export default [
     files: nodeCode,
     languageOptions: {
       globals: { ...globals.node },
+    },
+  },
+  {
+    // Playwright tests run in Node, but page.evaluate() callbacks run in the browser
+    files: ['test/e2e/**/*.{js,mjs}'],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+    rules: {
+      'no-console': 'off', // CI helper scripts report progress on stdout
     },
   },
   {

@@ -3,13 +3,12 @@
 karma.config.js
 vitest.config.js
 eslint.config.mjs
+playwright.config.js
 LICENSE
 package.json
 package-lock.json
 test/*
 *.test.js
-specs/*
-drafts/fixtures/*
 vendor/vendor.mjs
 vendor/highlight/index.js
 worker/
