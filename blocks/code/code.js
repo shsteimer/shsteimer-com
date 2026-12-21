@@ -5,35 +5,38 @@ import { renderBlock } from '../../scripts/faintly.js';
 const NOT_LANGUAGES = ['wide', 'gist'];
 const ALIASES = { plain: 'plaintext' };
 
-// a block without a language is guessed among these only: the languages the posts use. Guessing
-// tries every candidate, so a short list is faster and guesses wrong less often.
-const GUESS_AMONG = ['java', 'kotlin', 'javascript', 'xml', 'json', 'css', 'bash', 'properties', 'yaml'];
-
 const pageLoaded = new Promise((resolve) => {
   if (document.readyState === 'complete') resolve();
   else window.addEventListener('load', resolve, { once: true });
 });
 
 /**
- * Highlight once the page has loaded, so highlighting never competes with the first render.
- * The language comes from the block's variant (code kotlin); without one, highlight.js guesses
- * among GUESS_AMONG.
  * @param {Element} block the block
- * @param {Element} code the code element
+ * @returns {string|undefined} the language its variant names (code kotlin), if any
  */
-async function highlight(block, code) {
+function languageOf(block) {
+  const variant = [...block.classList]
+    .find((name) => !['code', 'block', ...NOT_LANGUAGES].includes(name));
+  return ALIASES[variant] ?? variant;
+}
+
+/**
+ * Highlight once the page has loaded, so highlighting never competes with the first render.
+ * Only a block that names its language is highlighted: without one it stays plain code, never
+ * a guess.
+ * @param {Element} code the code element
+ * @param {string} language the block's language
+ */
+async function highlight(code, language) {
   await pageLoaded;
   const [{ default: hljs }] = await Promise.all([
     import(`${window.hlx.codeBasePath}/vendor/highlight/highlight.js`),
     loadCSS(`${window.hlx.codeBasePath}/styles/syntax.css`),
   ]);
-  hljs.configure({ languages: GUESS_AMONG });
+  if (!hljs.getLanguage(language)) return;
   // one task per block, so highlighting never blocks the main thread for long
   await new Promise((resolve) => { setTimeout(resolve, 0); });
-  const variant = [...block.classList]
-    .find((name) => !['code', 'block', ...NOT_LANGUAGES].includes(name));
-  const language = ALIASES[variant] ?? variant;
-  if (language && hljs.getLanguage(language)) code.classList.add(`language-${language}`);
+  code.classList.add(`language-${language}`);
   hljs.highlightElement(code);
 }
 
@@ -50,5 +53,6 @@ export default async function decorate(block) {
   });
 
   const code = block.querySelector('pre code');
-  if (code && !block.classList.contains('gist')) highlight(block, code);
+  const language = languageOf(block);
+  if (code && language && !block.classList.contains('gist')) highlight(code, language);
 }
