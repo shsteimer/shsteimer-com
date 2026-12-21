@@ -142,15 +142,16 @@ svg {
 }
 
 /*
- * Arial scaled to IBM Plex Sans: size-adjust from the measured width of real post text,
- * ascent/descent from Plex's metrics (1025 / 275 per 1000 units) divided by size-adjust.
+ * Arial scaled to IBM Plex Sans. size-adjust was tuned for the lowest layout shift on three
+ * posts at 375/768/1080/1400px (worst 0.008, steady from 101.6 to 101.8%); ascent/descent are
+ * Plex's metrics (1025 / 275 per 1000 units) divided by size-adjust.
  */
 @font-face {
   font-family: plex-sans-fallback;
   src: local('Arial');
-  size-adjust: 100.77%;
-  ascent-override: 101.72%;
-  descent-override: 27.29%;
+  size-adjust: 101.7%;
+  ascent-override: 100.79%;
+  descent-override: 27.04%;
   line-gap-override: 0%;
 }
 
