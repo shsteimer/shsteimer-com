@@ -14,17 +14,6 @@
   margin-bottom: 1.5em;
 }
 
-.blog.post main article a:hover {
-  color: var(--clr-red-500);
-  text-decoration: underline solid;
-}
-
-.blog.post main article .section a:any-link {
-  color: var(--clr-red-400);
-  text-decoration: underline dotted;
-  text-underline-offset: 4px;
-}
-
 @media (width >=900px) {
   .blog.post main aside .section,
   .blog.post main article .section {

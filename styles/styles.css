@@ -279,8 +279,23 @@ a:any-link {
 }
 
 a:hover {
-  text-decoration: underline;
   color: var(--link-hover-color);
+}
+
+/*
+ * Links in running text are underlined, since color alone can't carry them: a thin line in a
+ * softened green that firms up on hover.
+ */
+main :is(p, li, td, blockquote) a:any-link {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklch, currentcolor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+
+main :is(p, li, td, blockquote) a:hover {
+  text-decoration-color: currentcolor;
 }
 
 /* buttons */
