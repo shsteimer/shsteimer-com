@@ -59,7 +59,8 @@ function buildDetails(doc, article) {
       const separator = doc.createElement('span');
       separator.setAttribute('aria-hidden', 'true');
       separator.className = 'post-details-separator';
-      separator.textContent = '·';
+      // real spaces, not margins, so copied text and reader views read 'June 12, 2020 · 5'
+      separator.textContent = ' · ';
       details.append(separator);
     }
     details.append(item);
