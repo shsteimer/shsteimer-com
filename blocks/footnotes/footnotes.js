@@ -7,12 +7,15 @@ import { renderBlock, renderElement } from '../../scripts/faintly.js';
  * @param {Element} marker the footnote marker
  */
 function positionPopover(popover, marker) {
-  const gutter = parseFloat(getComputedStyle(popover).getPropertyValue('--popover-gutter')) || 16;
+  // the page gutter, resolved to px: the section frame's own padding (reading --gutter gives
+  // back the unresolved clamp(), not a length)
+  const frame = marker.closest('.section') ?? document.body;
+  const gutter = parseFloat(getComputedStyle(frame).paddingInlineStart) || 20;
   const rect = marker.getBoundingClientRect();
   const lineBottom = marker.parentElement.getBoundingClientRect().bottom > rect.bottom
     ? rect.bottom + rect.height * 0.5
     : rect.bottom;
-  const maxLeft = window.innerWidth - popover.offsetWidth - gutter;
+  const maxLeft = document.documentElement.clientWidth - popover.offsetWidth - gutter;
   popover.style.top = `${Math.round(lineBottom + 6)}px`;
   popover.style.left = `${Math.round(Math.max(gutter, Math.min(rect.left - 12, maxLeft)))}px`;
 }

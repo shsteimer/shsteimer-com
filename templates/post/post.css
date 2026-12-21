@@ -11,5 +11,5 @@
 }
 
 .post main .post-details-separator {
-  margin-inline: 0.5em;
+  white-space: pre;
 }
