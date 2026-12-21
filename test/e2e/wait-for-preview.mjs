@@ -5,7 +5,8 @@
  *
  * Usage: node test/e2e/wait-for-preview.mjs <preview base URL> [base ref]
  * Compares every served file changed since the base ref (default origin/main) with the
- * preview, byte for byte.
+ * preview, byte for byte. head.html is the exception: the pipeline moves its CSP meta tag into
+ * a response header and gives each script a fresh nonce, so both sides are normalized first.
  */
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -28,6 +29,20 @@ const changed = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', 
 const timeoutMs = 5 * 60 * 1000;
 const started = Date.now();
 
+/**
+ * @param {string} html head.html as committed or as served
+ * @returns {string} it without the CSP meta tag, nonce values or blank lines
+ */
+function normalizeHead(html) {
+  return html
+    .replace(/<meta\b[^>]*\bmove-to-http-header\b[^>]*>/s, '')
+    .replace(/nonce="[^"]*"/g, 'nonce')
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .filter((line) => line.trim())
+    .join('\n');
+}
+
 async function matches(path) {
   const response = await fetch(new URL(path, baseUrl), { cache: 'no-store' });
   if (!response.ok) return false;
@@ -35,6 +50,7 @@ async function matches(path) {
     response.arrayBuffer().then((buffer) => Buffer.from(buffer)),
     readFile(path),
   ]);
+  if (path === 'head.html') return normalizeHead(remote.toString()) === normalizeHead(local.toString());
   return remote.equals(local);
 }
 
