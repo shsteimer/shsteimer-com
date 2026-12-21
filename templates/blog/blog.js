@@ -1,22 +1,7 @@
-import { buildBlock, decorateSections } from '../../scripts/aem.js';
-
 /**
- * decorate the template
- * @param {Document} doc the document
+ * Blog pages (the listing, About, archives) use the page layout from styles.css. The archives
+ * sidebar is gone: categories and dates live on the archives page until tags replace them.
  */
-export default async function decorateTemplate(doc) {
-  if (!doc.querySelector('.archives')) {
-    const sidebar = doc.createElement('div');
-    const archives = buildBlock('archives', '');
-    archives.classList.add('simple');
-    sidebar.append(archives);
-
-    const main = doc.querySelector('main');
-    const aside = doc.createElement('aside');
-    aside.className = 'section-container';
-    main.append(aside);
-    aside.append(sidebar);
-
-    decorateSections(aside);
-  }
+export default async function decorateTemplate() {
+  // nothing to decorate
 }

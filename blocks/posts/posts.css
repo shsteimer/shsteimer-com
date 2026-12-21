@@ -1,80 +1,59 @@
-main .posts a:any-link {
-  color: var(--clr-red-400);
-}
-
-main .posts a:hover {
-  color: var(--clr-red-500);
-}
-
+/* post list (style guide: Post lists): rows, not cards, separated by space */
 main .posts .posts-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: var(--space-l);
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
 
-  /* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly, unanimated */
+  /* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly */
   view-transition-name: posts-updated;
 }
 
-
-@keyframes rotate-in {
-  from {
-    transform: scale(0) rotate(-90deg);
-  }
-
-  to {
-    transform: scale(1) rotate(0);
-  }
-}
-
-@keyframes rotate-out {
-  from {
-    transform: scale(1) rotate(0);
-  }
-  
-  to {
-    transform: scale(0) rotate(90deg);
-  }
-}
-
-/* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly, unanimated */
-::view-transition-old(posts-updated) {
-  animation: 0.2s linear both rotate-out;
-}
-
-/* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly, unanimated */
-::view-transition-new(posts-updated) {
-  animation: 0.3s 0.2s linear both rotate-in;
-}
-
-main .posts .posts-list .post-item .post-title h2 {
+main .posts .post-item > * {
   margin: 0;
-  font-size: var(--heading-font-size-l);
 }
 
-main .posts .posts-list .post-item .post-date {
-  font-size: var(--body-font-size-xs);
-  color: var(--clr-grey-500);
-  margin-bottom: .5em;
+main .posts .post-title {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: var(--leading-tight);
 }
 
-main .posts .posts-list .post-item .post-description + a {
-  font-size: var(--body-font-size-s);
-  font-weight: 700;
+main .posts .post-title a:any-link {
+  color: var(--color-text);
+  text-decoration: none;
 }
 
-main .posts .posts-list .post-item .post-date a:any-link {
-  text-decoration: underline dotted;
-  text-underline-offset: 4px;
+main .posts .post-title a:hover {
+  color: var(--color-accent);
 }
 
-main .posts .posts-list .post-item .post-date a:hover {
-  text-decoration: underline solid;
+main .posts .post-date {
+  margin-block-start: var(--space-3xs);
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
 }
 
-main .posts .posts-list .post-item .post-description {
-  font-size: var(--body-font-size-s);
-  margin-bottom: .3em;
+main .posts .post-description {
+  margin-block-start: var(--space-2xs);
+  font-size: var(--text-s);
+}
+
+/* filtering the list crossfades it; nothing moves with reduced motion */
+/* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly */
+::view-transition-group(posts-updated) {
+  animation-duration: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* stylelint-disable plugin/use-baseline -- Newly available; without support the list updates instantly */
+  ::view-transition-group(posts-updated),
+  ::view-transition-old(posts-updated),
+  ::view-transition-new(posts-updated) {
+    animation: none;
+  }
+  /* stylelint-enable plugin/use-baseline */
 }
