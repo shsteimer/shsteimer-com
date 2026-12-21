@@ -1,4 +1,5 @@
 import { renderBlock, renderElement } from '../../scripts/faintly.js';
+import { label } from '../../scripts/placeholders.js';
 
 /**
  * Where the popover goes: under the marker's line, start-aligned to the marker but kept inside
@@ -86,6 +87,7 @@ function enhanceWithPopovers(markers) {
 export default async function decorate(block) {
   const context = {
     footnotes: block.querySelectorAll(':scope > div > div'),
+    backLabel: await label('back-to-content', 'Back to Content'),
   };
 
   await renderBlock(block, context);

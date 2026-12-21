@@ -7,14 +7,14 @@
       </ul>
       <div class="nav-tools">
         <button data-fly-test="hasSearch" type="button" class="nav-search-toggle"
-          aria-expanded="false" aria-controls="nav-search" aria-label="Search"></button>
+          aria-expanded="false" aria-controls="nav-search" aria-label="${labels.search}"></button>
         <!-- TODO(Sean): words for the toggle's accessible name -->
         <button type="button" class="theme-toggle" aria-pressed="false"
-          aria-label="[label: dark mode]"></button>
+          aria-label="${labels.darkMode}"></button>
       </div>
       <form data-fly-test="hasSearch" id="nav-search" class="search-form" role="search" hidden>
-        <label for="search-input" class="sr-only">Search</label>
-        <input type="search" placeholder="Search" id="search-input">
+        <label for="search-input" class="sr-only">${labels.search}</label>
+        <input type="search" placeholder="${labels.search}" id="search-input">
       </form>
     </nav>
   </div>

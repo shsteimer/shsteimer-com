@@ -1,3 +1,4 @@
+import { label } from '../../scripts/placeholders.js';
 import { loadCSS } from '../../scripts/aem.js';
 import { renderBlock } from '../../scripts/faintly.js';
 
@@ -45,7 +46,7 @@ async function highlight(code, language) {
  * @param {Element} block the block
  */
 export default async function decorate(block) {
-  await renderBlock(block);
+  await renderBlock(block, { copyLabel: await label('copy-code', 'Copy') });
 
   block.querySelector('.copy-code').addEventListener('click', () => {
     // the code only: the block's own text now includes the button label

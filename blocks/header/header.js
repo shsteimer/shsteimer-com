@@ -2,6 +2,7 @@ import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 import { getOrigin } from '../../scripts/utils.js';
 import { renderBlock } from '../../scripts/faintly.js';
+import { label } from '../../scripts/placeholders.js';
 
 const THEME_KEY = 'theme';
 
@@ -125,6 +126,10 @@ export default async function decorate(block) {
   const isSearch = (li) => !!li.querySelector('.icon-search');
 
   await renderBlock(block, {
+    labels: {
+      search: await label('search', 'Search'),
+      darkMode: await label('dark-mode', '[label: dark mode]'),
+    },
     brandLinks: () => brand.querySelectorAll('a'),
     navItems: () => items.filter((li) => !isSearch(li)),
     hasSearch: () => items.some(isSearch),
