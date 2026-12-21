@@ -1,4 +1,34 @@
+import { loadCSS } from '../../scripts/aem.js';
 import { renderBlock } from '../../scripts/faintly.js';
+
+// variants that aren't languages, and variant names that highlight.js knows by another name
+const NOT_LANGUAGES = ['wide', 'gist'];
+const ALIASES = { plain: 'plaintext' };
+
+const pageLoaded = new Promise((resolve) => {
+  if (document.readyState === 'complete') resolve();
+  else window.addEventListener('load', resolve, { once: true });
+});
+
+/**
+ * Highlight once the page has loaded, so highlighting never competes with the first render.
+ * The language comes from the block's variant (code kotlin); without one, highlight.js guesses
+ * among the languages the site registers.
+ * @param {Element} block the block
+ * @param {Element} code the code element
+ */
+async function highlight(block, code) {
+  await pageLoaded;
+  const [{ default: hljs }] = await Promise.all([
+    import(`${window.hlx.codeBasePath}/vendor/highlight/highlight.js`),
+    loadCSS(`${window.hlx.codeBasePath}/styles/syntax.css`),
+  ]);
+  const variant = [...block.classList]
+    .find((name) => !['code', 'block', ...NOT_LANGUAGES].includes(name));
+  const language = ALIASES[variant] ?? variant;
+  if (language && hljs.getLanguage(language)) code.classList.add(`language-${language}`);
+  hljs.highlightElement(code);
+}
 
 /**
  * decorate the block
@@ -11,4 +41,7 @@ export default async function decorate(block) {
     // the code only: the block's own text now includes the button label
     navigator.clipboard.writeText(block.querySelector('pre').textContent);
   });
+
+  const code = block.querySelector('pre code');
+  if (code && !block.classList.contains('gist')) highlight(block, code);
 }
