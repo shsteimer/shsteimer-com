@@ -118,7 +118,7 @@ function markCurrent(block) {
  */
 export default async function decorate(block) {
   const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta).pathname : '/fragments/nav';
+  const navPath = navMeta ? new URL(navMeta, window.location.href).pathname : '/fragments/nav';
   const fragment = await loadFragment(navPath);
 
   const brand = fragment.firstElementChild;

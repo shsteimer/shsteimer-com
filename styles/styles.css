@@ -457,6 +457,10 @@ main .section.lead .default-content-wrapper > p:first-child {
   list-style: none;
 }
 
+.post-list.compact {
+  gap: var(--space-m);
+}
+
 .post-list > li > * {
   margin: 0;
 }
