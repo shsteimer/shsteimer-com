@@ -184,12 +184,9 @@ async function decorateTemplate(doc) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
 
-  // TEMPORARY, style-guide review only (removed before merge): ?font=plex|source, ?theme=dark
-  const reviewParams = new URLSearchParams(window.location.search);
-  ['font', 'theme'].forEach((name) => {
-    const value = reviewParams.get(name);
-    if (value) document.documentElement.dataset[name] = value;
-  });
+  // TEMPORARY until the dark mode toggle (step 3): ?theme=dark previews the dark palette
+  const theme = new URLSearchParams(window.location.search).get('theme');
+  if (theme) document.documentElement.dataset.theme = theme;
 
   decorateTemplateAndTheme();
   await decorateTemplate(doc);

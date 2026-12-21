@@ -43,8 +43,8 @@ svg {
   --color-accent: oklch(45% 0.085 152deg);
   --color-accent-strong: oklch(35% 0.075 152deg);
 
-  /* type: candidates are switched with ?font= for review; one survives */
-  --font-sans: var(--font-candidate, 'Hanken Grotesk'), hanken-fallback, system-ui, sans-serif;
+  /* type: IBM Plex Sans, with a metric-matched Arial fallback to avoid layout shift */
+  --font-sans: 'IBM Plex Sans', plex-sans-fallback, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, menlo, consolas, monospace;
 
   /* type scale: 1.25 ratio from an 18px body, 20px from 900px up */
@@ -121,15 +121,6 @@ svg {
   --color-accent-strong: oklch(85% 0.075 152deg);
 }
 
-/* typeface candidates, for review only: ?font=hanken (default), plex or source */
-:root[data-font='plex'] {
-  --font-candidate: 'IBM Plex Sans';
-}
-
-:root[data-font='source'] {
-  --font-candidate: 'Source Sans 3';
-}
-
 @media (width >=900px) {
   :root {
     --text-base: 1.25rem;
@@ -150,9 +141,17 @@ svg {
   }
 }
 
+/*
+ * Arial scaled to IBM Plex Sans: size-adjust from the measured width of real post text,
+ * ascent/descent from Plex's metrics (1025 / 275 per 1000 units) divided by size-adjust.
+ */
 @font-face {
-  font-family: hanken-fallback;
+  font-family: plex-sans-fallback;
   src: local('Arial');
+  size-adjust: 100.77%;
+  ascent-override: 101.72%;
+  descent-override: 27.29%;
+  line-gap-override: 0%;
 }
 
 html {
