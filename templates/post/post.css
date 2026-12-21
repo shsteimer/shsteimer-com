@@ -13,3 +13,33 @@
 .post main .post-details-separator {
   white-space: pre;
 }
+
+.post main .post-intro {
+  margin-block: 0 var(--space-s);
+}
+
+/* end of post (style guide: End of post) */
+.post main .post-end {
+  margin-block-start: var(--space-xl);
+}
+
+.post main .post-end > div {
+  padding-block-start: var(--space-m);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.post main .post-end p {
+  margin-block: 0 var(--space-xs);
+  font-size: var(--text-s);
+}
+
+.post main .post-end-author,
+.post main .post-end-author a:any-link {
+  color: var(--color-text-muted);
+}
+
+.post main .post-end h2 {
+  margin-block: var(--space-l) 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+}

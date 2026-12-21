@@ -430,6 +430,68 @@ main figcaption {
   border: 0;
 }
 
+/* lead text (style guide: Lead text): one short opening paragraph */
+.lead,
+main .section.lead .default-content-wrapper > p:first-child {
+  font-size: var(--text-l);
+  line-height: var(--leading-body);
+}
+
+/* tags (style guide: Tags): plain links, comma-separated */
+.tag-links a:any-link {
+  color: inherit;
+  text-decoration-color: color-mix(in oklch, currentcolor 40%, transparent);
+}
+
+.tag-links a:hover {
+  color: var(--color-accent);
+}
+
+/* post lists (style guide: Post lists), rendered by scripts/post-list.js */
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  margin: var(--space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list > li > * {
+  margin: 0;
+}
+
+.post-list .post-list-title {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+}
+
+.post-list .post-list-title a:any-link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.post-list .post-list-title a:hover {
+  color: var(--color-accent);
+}
+
+.post-list .post-list-meta {
+  margin-block-start: var(--space-3xs);
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-list .separator {
+  white-space: pre;
+}
+
+.post-list .post-list-summary {
+  margin-block-start: var(--space-2xs);
+  font-size: var(--text-s);
+}
+
 /* images and captions */
 main figure {
   margin: var(--space-l) 0;
