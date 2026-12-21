@@ -1,3 +1,4 @@
+import { label } from '../../scripts/placeholders.js';
 import { decorateSections, getMetadata } from '../../scripts/aem.js';
 
 const WORDS_PER_MINUTE = 230;
@@ -31,7 +32,7 @@ export function readingMinutes(text) {
  * @param {Element} article the post
  * @returns {Element} the details line
  */
-function buildDetails(doc, article) {
+function buildDetails(doc, article, minRead) {
   const details = doc.createElement('p');
   details.className = 'post-details';
   const items = [];
@@ -50,8 +51,7 @@ function buildDetails(doc, article) {
   }
 
   const reading = doc.createElement('span');
-  // TODO(Sean): words for the reading time label
-  reading.textContent = `${readingMinutes(article.textContent)} [label: min read]`;
+  reading.textContent = `${readingMinutes(article.textContent)} ${minRead}`;
   items.push(reading);
 
   items.forEach((item, i) => {
@@ -81,7 +81,7 @@ export default async function decorateTemplate(doc) {
 
   // authors can omit the heading: then there is no header to attach details to
   const h1 = article.querySelector('h1');
-  if (h1) h1.after(buildDetails(doc, article));
+  if (h1) h1.after(buildDetails(doc, article, await label('min-read', '[label: min read]')));
 
   decorateSections(article);
 }
