@@ -13,8 +13,11 @@
 /*
  * Based on Adobe's recommended production worker:
  * https://github.com/adobe/aem-cloudflare-prod-worker/blob/main/src/index.mjs
- * Site-specific additions: /cache-test.json and logging of error responses.
+ * Site-specific additions: /cache-test.json, logging of error responses, and the RSS and JSON
+ * feeds (feeds.js).
  */
+
+import { FEEDS, feedResponse } from './feeds.js';
 
 const getExtension = (path) => {
   const basename = path.split('/').pop();
@@ -63,6 +66,51 @@ async function handleCacheTest(request, env, ctx) {
   return response;
 }
 
+/**
+ * The origin request for a visitor's request: same path and query, sent to ORIGIN_HOSTNAME
+ * with the BYO CDN headers. Null when ORIGIN_HOSTNAME isn't a main--*--*.aem.live host.
+ */
+function toOrigin(url, request, env) {
+  const originUrl = new URL(url);
+  originUrl.hostname = env.ORIGIN_HOSTNAME;
+  if (!originUrl.origin.match(/^https:\/\/main--.*--.*\.aem\.live/)) return null;
+  const req = new Request(originUrl, request);
+  req.headers.set('x-forwarded-host', req.headers.get('host'));
+  req.headers.set('x-byo-cdn-type', 'cloudflare');
+  if (env.PUSH_INVALIDATION !== 'disabled') {
+    // see https://www.aem.live/docs/setup-byo-cdn-push-invalidation#cloudflare
+    req.headers.set('x-push-invalidation', 'enabled');
+  }
+  if (env.ORIGIN_AUTHENTICATION) {
+    // see https://www.aem.live/docs/authentication-setup-site
+    req.headers.set('authorization', `token ${env.ORIGIN_AUTHENTICATION}`);
+  }
+  return req;
+}
+
+// through the zone cache, which AEM's push invalidation purges
+const fetchOrigin = (req) => fetch(req, {
+  cf: {
+    // cf doesn't cache html by default: need to override the default behavior
+    cacheEverything: true,
+  },
+});
+
+/**
+ * Serves a feed, built from the query index fetched like any other origin file.
+ */
+async function handleFeed(kind, request, env) {
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    return new Response('Method Not Allowed', { status: 405 });
+  }
+  const indexUrl = new URL('/query-index.json', request.url);
+  const req = toOrigin(indexUrl, new Request(indexUrl, { headers: request.headers }), env);
+  if (!req) return new Response('Invalid ORIGIN_HOSTNAME', { status: 500 });
+  req.headers.delete('if-none-match');
+  req.headers.delete('if-modified-since');
+  return feedResponse(kind, await fetchOrigin(req), request);
+}
+
 const handleRequest = async (request, env, ctx) => {
   const url = new URL(request.url);
 
@@ -82,6 +130,10 @@ const handleRequest = async (request, env, ctx) => {
         location: redirectTo.href,
       },
     });
+  }
+
+  if (FEEDS[url.pathname]) {
+    return handleFeed(FEEDS[url.pathname], request, env);
   }
 
   if (url.pathname.startsWith('/drafts/')) {
@@ -120,27 +172,9 @@ const handleRequest = async (request, env, ctx) => {
   }
   searchParams.sort();
 
-  url.hostname = env.ORIGIN_HOSTNAME;
-  if (!url.origin.match(/^https:\/\/main--.*--.*\.aem\.live/)) {
-    return new Response('Invalid ORIGIN_HOSTNAME', { status: 500 });
-  }
-  const req = new Request(url, request);
-  req.headers.set('x-forwarded-host', req.headers.get('host'));
-  req.headers.set('x-byo-cdn-type', 'cloudflare');
-  if (env.PUSH_INVALIDATION !== 'disabled') {
-    // see https://www.aem.live/docs/setup-byo-cdn-push-invalidation#cloudflare
-    req.headers.set('x-push-invalidation', 'enabled');
-  }
-  if (env.ORIGIN_AUTHENTICATION) {
-    // see https://www.aem.live/docs/authentication-setup-site
-    req.headers.set('authorization', `token ${env.ORIGIN_AUTHENTICATION}`);
-  }
-  let resp = await fetch(req, {
-    cf: {
-      // cf doesn't cache html by default: need to override the default behavior
-      cacheEverything: true,
-    },
-  });
+  const req = toOrigin(url, request, env);
+  if (!req) return new Response('Invalid ORIGIN_HOSTNAME', { status: 500 });
+  let resp = await fetchOrigin(req);
 
   if (resp.status > 399) {
     // eslint-disable-next-line no-console
