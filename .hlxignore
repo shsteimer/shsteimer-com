@@ -12,3 +12,4 @@ test/*
 vendor/vendor.mjs
 vendor/highlight/index.js
 worker/
+tools/
