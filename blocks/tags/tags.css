@@ -8,6 +8,15 @@ main .tags .tag-index {
   list-style: none;
 }
 
+main .tags .tag-index a:any-link {
+  color: var(--color-text);
+  text-decoration-color: color-mix(in oklch, currentcolor 40%, transparent);
+}
+
+main .tags .tag-index a:hover {
+  color: var(--color-accent);
+}
+
 main .tags .tag-count {
   color: var(--color-text-muted);
   font-size: var(--text-s);

@@ -85,7 +85,7 @@ function postItem(row, { heading, summaries, doc }) {
  */
 export function renderPostList(rows, { heading = 'h2', summaries = true, doc = document } = {}) {
   const ul = doc.createElement('ul');
-  ul.className = 'post-list';
+  ul.className = summaries ? 'post-list' : 'post-list compact';
   rows.forEach((row) => ul.append(postItem(row, { heading, summaries, doc })));
   return ul;
 }
