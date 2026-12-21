@@ -1,0 +1,50 @@
+/* records (style guide: Records): dated entries, newest first */
+main .records .records-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .records .records-when,
+main .records .records-entry > * {
+  margin: 0;
+}
+
+main .records .records-when {
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+
+main .records .records-when:empty {
+  display: none;
+}
+
+main .records .records-title {
+  font-weight: 500;
+}
+
+main .records .records-entry > :not(.records-title) {
+  margin-block-start: var(--space-3xs);
+  font-size: var(--text-s);
+}
+
+@media (width >= 600px) {
+  main .records .records-list > li {
+    display: grid;
+    grid-template-columns: 8em 1fr;
+    column-gap: var(--space-m);
+  }
+
+  /* the date sits on the title's first line */
+  main .records .records-when {
+    padding-block-start: 0.15em;
+  }
+
+  main .records .records-when:empty {
+    display: block;
+  }
+}
