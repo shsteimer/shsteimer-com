@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 import { promises as fs } from 'fs';
 import crypto from 'crypto';
-// eslint-disable-next-line import/no-extraneous-dependencies
+
 import { JSDOM } from 'jsdom';
 
 const locations = [
@@ -202,7 +202,6 @@ async function watch() {
       recursive: true,
     });
 
-    // eslint-disable-next-line no-restricted-syntax
     for await (const event of watcher) {
       if (event.eventType === 'change' && !isVersioned(`${location}/${event.filename}`) && (event.filename.endsWith('.js') || event.filename.endsWith('.css'))) {
         console.log('rebuilding...');

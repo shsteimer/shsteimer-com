@@ -19,10 +19,13 @@
  */
 
 // build-time only; this script is never served
-// eslint-disable-next-line import/no-extraneous-dependencies
+
 import { build } from 'esbuild';
 import {
-  copyFile, mkdir, readdir, rm,
+  copyFile,
+  mkdir,
+  readdir,
+  rm,
 } from 'fs/promises';
 import { dirname, join } from 'path';
 

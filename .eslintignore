@@ -1,8 +1,0 @@
-helix-importer-ui
-vendor/*/*
-scripts/faintly.js
-test/tmp/*
-drafts/tmp/*
-*.min.js
-worker/.cloudflare/*
-worker/dist/*

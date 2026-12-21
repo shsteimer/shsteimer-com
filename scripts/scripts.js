@@ -206,7 +206,6 @@ async function loadLazy(doc) {
  * without impacting the user experience.
  */
 function loadDelayed() {
-  // eslint-disable-next-line import/no-cycle
   window.setTimeout(() => import('./delayed.js'), 3000);
   // functionality that requires user consent (analytics, martech, etc.) goes in consented.js
   import('./consent-check.js');
