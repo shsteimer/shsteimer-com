@@ -148,11 +148,10 @@ export default async function decorateTemplate(doc) {
     }
   }
 
-  decorateSections(article);
-
-  // after the sections are decorated, so it isn't loaded as one of them
+  // a section like the others, so it stays hidden until the sections above it have loaded
   const end = doc.createElement('div');
-  end.className = 'section post-end';
   article.append(end);
+  decorateSections(article);
+  end.classList.add('post-end');
   buildPostEnd(doc, end);
 }
