@@ -14,10 +14,11 @@
  * Based on Adobe's recommended production worker:
  * https://github.com/adobe/aem-cloudflare-prod-worker/blob/main/src/index.mjs
  * Site-specific additions: /cache-test.json, logging of error responses, and the RSS and JSON
- * feeds (feeds.js).
+ * feeds (feeds.js), and share cards (share-card.js).
  */
 
 import { FEEDS, feedResponse } from './feeds.js';
+import { handleShareCard, withShareCard } from './share-card.js';
 
 const getExtension = (path) => {
   const basename = path.split('/').pop();
@@ -136,6 +137,18 @@ const handleRequest = async (request, env, ctx) => {
     return handleFeed(FEEDS[url.pathname], request, env);
   }
 
+  if (url.pathname.startsWith('/og/') && env.SHARE_CARDS !== 'disabled') {
+    return handleShareCard(request, {
+      fetchPage: (path) => {
+        const pageUrl = new URL(path, request.url);
+        const req = toOrigin(pageUrl, new Request(pageUrl), env);
+        return req ? fetchOrigin(req) : new Response('Invalid ORIGIN_HOSTNAME', { status: 500 });
+      },
+      loadRenderer: async () => (await import('./share-card-assets.js')).default(),
+      cache: globalThis.caches?.default,
+    });
+  }
+
   if (url.pathname.startsWith('/drafts/')) {
     return new Response('Not Found', { status: 404 });
   }
@@ -199,7 +212,7 @@ const handleRequest = async (request, env, ctx) => {
   }
   resp.headers.delete('age');
   resp.headers.delete('x-robots-tag');
-  return resp;
+  return env.SHARE_CARDS === 'disabled' ? resp : withShareCard(resp, new URL(request.url));
 };
 
 export default {

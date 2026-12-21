@@ -6,7 +6,7 @@ invalidation. It is based on Adobe's [recommended production worker](https://git
 it redirects non-default ports, hides `/drafts/`, allow-lists query parameters (media: `format`,
 `height`, `optimize`, `width`; JSON: `limit`, `offset`, `sheet`; everything else: none), limits
 `/.rum/` and `/.optel/` to GET/POST/OPTIONS, and drops the CSP header on 304s. Site additions:
-a `/cache-test.json` edge-cache check, logging of error responses, and the feeds.
+a `/cache-test.json` edge-cache check, logging of error responses, the feeds, and share cards.
 
 ## Feeds
 
@@ -34,6 +34,30 @@ npx cf deploy --prebuilt --dry-run
 
 Local requests carry a port, so the worker answers them with its port redirect; only
 `/cache-test.json` is useful locally.
+
+## Share cards
+
+`/og/{page}.png` is a page's Open Graph image (`src/share-card.js`): 1200 × 630, the page's
+title in IBM Plex Sans 600 with the byline below (style guide: Share cards). `/og/index.png` is
+the home page's card. On HTML responses the worker points `og:image`, `og:image:secure_url` and
+`twitter:image` at the card, but only where they are the site default
+(`/default-meta-image…`): a page with its own image keeps it. The card URL carries a hash of
+the title (`?v=`), so a changed title is a new URL for social networks too.
+
+Rendering uses satori (layout, `satori/layout.wasm`) and resvg (`@resvg/resvg-wasm`), imported
+as compiled wasm modules in `src/share-card-assets.js`, since Workers can't compile wasm from
+bytes at run time. Fonts are Fontsource's Latin WOFF files of IBM Plex Sans 400 and 600 (SIL
+Open Font License), copied to `src/fonts/*.bin` so they import as binary data.
+
+A card costs about 15 ms of CPU warm, more on a cold start, so each one is rendered once per
+title and data center and kept in the Cache API under the title-hash key. Nothing ever needs
+purging: a new title is a new key. The Workers Free plan allows 10 ms of CPU a request; on it,
+card requests can fail. `SHARE_CARDS: 'disabled'` turns cards off and leaves the default
+image in place.
+
+Testing in `cf dev` needs two temporary local changes: requests are `http` and the bindings in
+`cloudflare.config.ts` aren't applied, so the origin check fails. Unit tests render real cards
+in Node (`test/helpers/node-renderer.js`).
 
 ## Deploys
 

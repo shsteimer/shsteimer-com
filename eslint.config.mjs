@@ -508,6 +508,19 @@ export default [
     },
   },
   {
+    // the worker's packages are installed in worker/ by its own workflow, not by the root
+    // npm ci that lints; wasm and font files are imported as modules there
+    files: ['worker/**/*.js'],
+    rules: {
+      'import/no-unresolved': ['error', {
+        commonjs: true,
+        caseSensitive: true,
+        ignore: ['^satori(/|$)', '^@resvg/resvg-wasm(/|$)'],
+      }],
+      'import/extensions': ['error', 'ignorePackages', { js: 'always', wasm: 'always', bin: 'always' }],
+    },
+  },
+  {
     files: [...testCode, ...nodeCode],
     rules: {
       'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
