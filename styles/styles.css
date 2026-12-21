@@ -111,9 +111,6 @@ svg {
   --heading-font-size-s: var(--text-base);
   --heading-font-size-xs: var(--text-base);
 
-  /* layout constraints */
-  --max-content-width: 90rem;
-  --inline-section-padding: 1rem;
 
   /* header height, reserved before the header loads; two rows below 600px */
   --nav-height: 3.5rem;
@@ -146,18 +143,6 @@ svg {
 @media (width < 600px) {
   :root {
     --nav-height: 5.5rem;
-  }
-}
-
-@media (width >=600px) {
-  :root {
-    --inline-section-padding: 2rem;
-  }
-}
-
-@media (width >=900px) {
-  :root {
-    --inline-section-padding: 4rem;
   }
 }
 
@@ -400,17 +385,38 @@ button:disabled:hover {
   width: 100%;
 }
 
-/* sections */
-main .section {
-  padding-block: 2rem;
-  padding-inline: var(--inline-section-padding);
+/*
+ * Page layout (style guide: Layout), for every page. One start-aligned column inside the page
+ * frame (--page-max, --gutter), no sidebar: text is held to --measure; a block marked wide, or
+ * the images of a section styled wide, run from the text's start edge to the frame's end.
+ */
+main {
+  padding-block: var(--space-xl) var(--space-2xl);
 }
 
-@media (width >=600px) {
-  .section > div {
-    max-width: var(--max-content-width);
-    margin: auto;
-  }
+main .section {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 0 var(--gutter);
+}
+
+main .section + .section {
+  margin-block-start: var(--space-l);
+}
+
+main .section > div {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+main .section > div:has(> .wide),
+main .section.wide > .default-content-wrapper {
+  max-width: none;
+}
+
+main .section.wide > .default-content-wrapper > :not(figure, p:has(> picture)),
+main figcaption {
+  max-width: var(--measure);
 }
 
 .sr-only {

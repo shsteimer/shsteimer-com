@@ -1,6 +1,5 @@
 import { renderBlock } from '../../scripts/faintly.js';
 import ffetch from '../../scripts/ffetch.js';
-import { toClassName } from '../../scripts/aem.js';
 import { getOrigin, byDateDesc } from '../../scripts/utils.js';
 
 async function fetchPosts(q) {
@@ -28,20 +27,25 @@ async function fetchPosts(q) {
   return limit > 0 ? results.slice(0, limit) : results;
 }
 
+const dateOf = (item) => new Date(Number(item.date) * 1000);
+
+/**
+ * @returns {string} the post's date written out, as in the post header (June 12, 2020)
+ */
 export function formatPostDate({ item }) {
-  const d = new Date(0);
-  d.setUTCSeconds(item.date);
-
-  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-  const dateFormatted = `${days[d.getUTCDay()]}, ${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
-
-  return dateFormatted;
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(dateOf(item));
 }
 
-export function categoryHash({ item }) {
-  return `sub-group-controller-categories-${toClassName(item.category)}`;
+/**
+ * @returns {string} the post's date for the time element (2020-06-12)
+ */
+export function isoDate({ item }) {
+  return dateOf(item).toISOString().slice(0, 10);
 }
 
 let transitionView = false;
@@ -58,7 +62,7 @@ async function renderResults(block, q = '') {
       posts,
       noPosts: posts.length === 0,
       formatPostDate,
-      categoryHash,
+      isoDate,
     });
   };
 
