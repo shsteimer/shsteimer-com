@@ -13,6 +13,8 @@ main .posts .posts-list {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+
+  /* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly, unanimated */
   view-transition-name: posts-updated;
 }
 
@@ -37,10 +39,12 @@ main .posts .posts-list {
   }
 }
 
+/* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly, unanimated */
 ::view-transition-old(posts-updated) {
   animation: 0.2s linear both rotate-out;
 }
 
+/* stylelint-disable-next-line plugin/use-baseline -- Newly available; without support the list updates instantly, unanimated */
 ::view-transition-new(posts-updated) {
   animation: 0.3s 0.2s linear both rotate-in;
 }
