@@ -174,10 +174,6 @@ async function decorateTemplate(doc) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
 
-  // TEMPORARY until the dark mode toggle (step 3): ?theme=dark previews the dark palette
-  const theme = new URLSearchParams(window.location.search).get('theme');
-  if (theme) document.documentElement.dataset.theme = theme;
-
   decorateTemplateAndTheme();
   await decorateTemplate(doc);
   const main = doc.querySelector('main');

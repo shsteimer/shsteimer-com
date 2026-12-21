@@ -115,11 +115,11 @@ svg {
   --max-content-width: 90rem;
   --inline-section-padding: 1rem;
 
-  /* nav height */
-  --nav-height: 3rem;
+  /* header height, reserved before the header loads; two rows below 600px */
+  --nav-height: 3.5rem;
 }
 
-/* dark mode: never automatic, only when the visitor picks it (toggle comes in step 3) */
+/* dark mode: never automatic, only when the visitor picks it with the header's toggle */
 :root[data-theme='dark'] {
   color-scheme: dark;
 
@@ -140,6 +140,12 @@ svg {
     --text-base: 1.25rem;
     --text-l: 1.5625rem;
     --text-xl: 1.9531rem;
+  }
+}
+
+@media (width < 600px) {
+  :root {
+    --nav-height: 5.5rem;
   }
 }
 
@@ -222,7 +228,7 @@ svg {
 }
 
 html {
-  scroll-padding-top: calc(var(--nav-height) + 2.5rem);
+  scroll-padding-top: var(--space-l);
 }
 
 body {
@@ -261,7 +267,7 @@ h6 {
   line-height: var(--leading-tight);
   margin-top: 0;
   margin-bottom: .6em;
-  scroll-margin: calc(var(--nav-height) + 1em);
+  scroll-margin: var(--space-s);
   text-wrap: balance;
 }
 

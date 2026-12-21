@@ -1,23 +1,21 @@
 <template>
   <div class="nav-container">
-    <nav id="nav" aria-expanded="false">
+    <nav id="nav">
       <div class="nav-brand" data-fly-content="brandLinks"></div>
-      <div class="nav-hamburger">
-        <button type="button" aria-controls="nav" aria-label="Open Navigation">
-          <span class="nav-hamburger-icon"></span>
-        </button>
-      </div>
       <ul class="nav-list">
-        <li data-fly-repeat="navItems">
-          <form data-fly-test="searchIcon" class="search-form">
-            <div class="field-wrapper">
-              <label for="search-input" class="sr-only">Search</label>
-              <input placeholder="Search" id="search-input" data-fly-content="searchIcon">
-            </div>
-          </form>
-          <a data-fly-test="notSearch" data-fly-content="item.childNodes" data-fly-unwrap></a>
-        </li>
+        <li data-fly-repeat="navItems" data-fly-content="item.childNodes"></li>
       </ul>
+      <div class="nav-tools">
+        <button data-fly-test="hasSearch" type="button" class="nav-search-toggle"
+          aria-expanded="false" aria-controls="nav-search" aria-label="Search"></button>
+        <!-- TODO(Sean): words for the toggle's accessible name -->
+        <button type="button" class="theme-toggle" aria-pressed="false"
+          aria-label="[label: dark mode]"></button>
+      </div>
+      <form data-fly-test="hasSearch" id="nav-search" class="search-form" role="search" hidden>
+        <label for="search-input" class="sr-only">Search</label>
+        <input type="search" placeholder="Search" id="search-input">
+      </form>
     </nav>
   </div>
 </template>

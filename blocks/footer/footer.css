@@ -1,34 +1,69 @@
+/* footer (style guide: Footer): hairline above, small and muted, start-aligned to the frame */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
-  border-block: 1px solid var(--clr-black);
-  margin-block: 0 .75rem;
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
 }
 
 footer .footer {
-  max-width: var(--max-content-width);
-  margin: auto;
-  padding: 2rem var(--inline-section-padding);
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-l) var(--gutter) var(--space-xl);
 }
 
 footer .footer p {
   margin: 0;
 }
 
-footer .footer .footer-container {
+footer .footer-container {
   display: flex;
-  gap: 1rem;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: var(--space-s);
 }
 
-footer .footer .footer-container > * {
+footer .footer-container > * {
   display: flex;
-  flex-direction: row;
-  gap: 1rem;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  gap: var(--space-s);
 }
 
-footer .footer .footer-container .footer-social a {
+footer a:any-link {
   display: inline-flex;
+  color: var(--color-text-muted);
+}
+
+footer a:hover {
+  color: var(--color-text);
+}
+
+/* icons draw in currentColor, so they follow the theme: the SVG is used as a mask */
+footer .icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background-color: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+footer .icon img {
+  visibility: hidden;
+}
+
+footer .icon-mastodon {
+  --icon: url('/icons/mastodon.svg');
+}
+
+footer .icon-github {
+  --icon: url('/icons/github.svg');
+}
+
+footer .icon-rss {
+  --icon: url('/icons/rss.svg');
+}
+
+@media (width >= 900px) {
+  footer .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }
