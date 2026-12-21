@@ -20,8 +20,8 @@ describe('label', () => {
   beforeEach(() => vi.unstubAllGlobals());
 
   it('reads the text for a key from /placeholders.json, once per page', async () => {
-    const { label, fetch } = await load(sheet([{ Key: ' min-read ', Text: ' words ' }]));
-    expect(await label('min-read', 'fallback')).toBe('words');
+    const { label, fetch } = await load(sheet([{ Key: ' tagged ', Text: ' words ' }]));
+    expect(await label('tagged', 'fallback')).toBe('words');
     expect(await label('other', 'fallback')).toBe('fallback');
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fetch).toHaveBeenCalledWith('/placeholders.json');

@@ -4,8 +4,6 @@
  * is authored content and none lives in code. Each call passes a fallback, shown while a key
  * is missing from the sheet: the words in use before the sheet existed, or a [label: …] slot
  * for words not written yet.
- *
- * head.html preloads the sheet, so labels needed before first paint don't wait on it.
  */
 
 let sheet;

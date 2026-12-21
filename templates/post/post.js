@@ -4,8 +4,6 @@ import { label } from '../../scripts/placeholders.js';
 import { renderPostList, tagLinks } from '../../scripts/post-list.js';
 import { formatDate, relatedPosts, sitePath } from '../../scripts/utils.js';
 
-const WORDS_PER_MINUTE = 230;
-
 /**
  * Publication dates are authored as MM/DD/YYYY. Parsed as UTC so the day can't shift with the
  * visitor's time zone.
@@ -21,15 +19,6 @@ export function parsePublicationDate(value) {
 }
 
 /**
- * @param {string} text the post's text
- * @returns {number} whole minutes to read it, at least 1
- */
-export function readingMinutes(text) {
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
-}
-
-/**
  * @param {Document} doc the document
  * @returns {Element} a separator for a details line, hidden from screen readers
  */
@@ -37,7 +26,7 @@ function separator(doc) {
   const span = doc.createElement('span');
   span.setAttribute('aria-hidden', 'true');
   span.className = 'post-details-separator';
-  // real spaces, not margins, so copied text and reader views read 'June 12, 2020 · 5'
+  // real spaces, not margins, so copied text and reader views read 'June 12, 2020 · kotlin'
   span.textContent = ' · ';
   return span;
 }
@@ -50,13 +39,11 @@ function postTags() {
 }
 
 /**
- * The details line under the title (style guide: Post header): date, reading time, tags.
+ * The details line under the title (style guide: Post header): date and tags.
  * @param {Document} doc the document
- * @param {Element} article the post
- * @param {string} minRead the reading time label
- * @returns {Element} the details line
+ * @returns {Element|null} the details line, or null with neither a date nor tags
  */
-function buildDetails(doc, article, minRead) {
+function buildDetails(doc) {
   const details = doc.createElement('p');
   details.className = 'post-details';
   const items = [];
@@ -69,13 +56,10 @@ function buildDetails(doc, article, minRead) {
     items.push(time);
   }
 
-  const reading = doc.createElement('span');
-  reading.textContent = `${readingMinutes(article.textContent)} ${minRead}`;
-  items.push(reading);
-
   const tags = postTags();
   if (tags.length) items.push(tagLinks(doc, tags));
 
+  if (!items.length) return null;
   items.forEach((item, i) => {
     if (i > 0) details.append(separator(doc));
     details.append(item);
@@ -138,7 +122,8 @@ export default async function decorateTemplate(doc) {
   // authors can omit the heading: then there is no header to attach the intro and details to
   const h1 = article.querySelector('h1');
   if (h1) {
-    h1.after(buildDetails(doc, article, await label('min-read', '[label: min read]')));
+    const details = buildDetails(doc);
+    if (details) h1.after(details);
     const intro = getMetadata('intro');
     if (intro) {
       const lead = doc.createElement('p');
