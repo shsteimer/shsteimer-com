@@ -1,0 +1,10 @@
+/* all writing, grouped by year (style guide: Post lists) */
+main .writing h2 {
+  margin-block: var(--space-xl) 0;
+  font-size: var(--text-l);
+  font-variant-numeric: tabular-nums;
+}
+
+main .writing h2:first-child {
+  margin-block-start: var(--space-m);
+}
